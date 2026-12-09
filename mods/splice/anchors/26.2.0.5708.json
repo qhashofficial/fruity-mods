@@ -1,0 +1,263 @@
+{
+  "build": "26.2.0.5708",
+  "engine_sha256": "aa5fd2ee3e415c9c79f18ebf2424dca8a947f5ec66b2edf9d2bfbe3b1377003c",
+  "slice": "arm64",
+  "items": {
+    "splice_browser": {
+      "kind": "global_pointer",
+      "offset": "0x2110fe0",
+      "note": "FL's Browser: its TDataBrowser (the notification panel has a second one)"
+    },
+    "splice_browser_form": {
+      "kind": "global_pointer",
+      "offset": "0x2110fd8",
+      "note": "TSampleListForm, the Browser's form"
+    },
+    "splice_browser_add_tab": {
+      "kind": "function",
+      "offset": "0x102b800",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "AddTab(browser, caption, icon, color, type u8, dataType, baseNodeType, viewId, folders, foldersHigh, views, filterText, filterTags, showSearch u8) -> u8"
+    },
+    "splice_browser_build_ui": {
+      "kind": "function",
+      "offset": "0x1023cb0",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "BuildUI(browser): fonts, controls, each tab's saved configuration (hooked: the tab is added after it)"
+    },
+    "splice_browser_activate_tab": {
+      "kind": "function",
+      "offset": "0x102b110",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "ActivateTab(browser, index, focusTree): every path to a tab (hooked: shown and left)"
+    },
+    "splice_browser_select_tab": {
+      "kind": "function",
+      "offset": "0x1032aa0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "SelectTab(browser, index) -> u8: a click's path (the view may refuse to leave)"
+    },
+    "splice_browser_tabs_refresh": {
+      "kind": "function",
+      "offset": "0x102f510",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "TabsRefresh(browser, 0): the strip takes the tabs' count, icons and names"
+    },
+    "splice_browser_fit_tabs": {
+      "kind": "function",
+      "offset": "0x1032610",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "FitTabs(browser): the strip's layout"
+    },
+    "splice_tabs_state_at": {
+      "kind": "function",
+      "offset": "0x10fa650",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(tabs, index) -> TDataBrowserState"
+    },
+    "splice_tabs_count": {
+      "kind": "function",
+      "offset": "0x10fa750",
+      "signature": "fd7bbfa9fd030091000840f91f0000f1",
+      "note": "(tabs) -> the number of tabs"
+    },
+    "splice_main_layout": {
+      "kind": "function",
+      "offset": "0x3b67d0",
+      "signature": "fd7bbfa9fd030091f34fbfa9139446f9",
+      "note": "(main form): FL's layout of the main form (the Browser's dock site and the work panel)"
+    },
+    "splice_vector_panel_vmt": {
+      "kind": "global_data",
+      "offset": "0x1650730",
+      "note": "TVectorPanel's VMT: a control with its own NSView"
+    },
+    "splice_tempo_bpm": {
+      "kind": "global_data",
+      "offset": "0x1e615b8",
+      "note": "double: the project's tempo in bpm"
+    },
+    "splice_mv_cursor_activate": {
+      "kind": "global_data",
+      "offset": "0x249d798",
+      "note": "FLEngine's pointer to MacVcl's MVCursorActivate(cursor), filled at start (0xbe6548); loaded by TScreen.SetCursor 0x5db90, the idle mouse handler 0x5f550 and the wrapper 0x11dea0"
+    },
+    "splice_browser_tabs": {
+      "kind": "field",
+      "offset": "0x180",
+      "note": "browser: TDataBrowserTabs"
+    },
+    "splice_browser_strip": {
+      "kind": "field",
+      "offset": "0x1b0",
+      "note": "browser: the TVectorPanel at the top of the form holding the strip"
+    },
+    "splice_tabs_current": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "tabs: i32 index of the current tab"
+    },
+    "splice_state_type": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "TDataBrowserState: u8 TabType (3: FL's fixed tab)"
+    },
+    "splice_state_remember": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "TDataBrowserState: u8 RememberTabSize (0: the tab shares the Browser's width with the other tabs)"
+    },
+    "splice_state_icon": {
+      "kind": "field",
+      "offset": "0x1c",
+      "note": "TDataBrowserState: i32 icon glyph - 0xf400"
+    },
+    "splice_state_name": {
+      "kind": "field",
+      "offset": "0x20",
+      "note": "TDataBrowserState: the caption (UnicodeString)"
+    },
+    "splice_mixer_pass": {
+      "kind": "function",
+      "offset": "0xb028d0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "FL's mixer-track pass: every strip processed, once per mixed chunk (only caller 0x946878 in the chunk mixer 0x9451c0). Hooked: Splice's audio is added first"
+    },
+    "splice_mix_position": {
+      "kind": "function",
+      "offset": "0x8cc0c0",
+      "signature": "fd7bbfa9fd03009180de009000302691",
+      "note": "() -> double: the song position of the chunk being mixed, in ticks (playing: tick + fraction; else the stopped position)"
+    },
+    "splice_preview_channel": {
+      "kind": "global_pointer",
+      "offset": "0x2111550",
+      "note": "the Browser's preview channel (TPreviewChannel); its strip is channel_target_mixer, FL's Preview mixer track"
+    },
+    "splice_sample_rate": {
+      "kind": "global_int",
+      "offset": "0x1df18f4",
+      "note": "s32: the mixer's sample rate"
+    },
+    "splice_rendering": {
+      "kind": "global_byte",
+      "offset": "0x21fbaf0",
+      "note": "u8 non-zero while FL renders to a file"
+    },
+    "splice_strip_buffer": {
+      "kind": "field",
+      "offset": "0x40",
+      "note": "mixer track: its buffer for this chunk, interleaved stereo float"
+    },
+    "splice_strip_lock": {
+      "kind": "field",
+      "offset": "0x58",
+      "note": "mixer track: its lock object (engine_lock_enter / engine_lock_leave)"
+    },
+    "splice_strip_input": {
+      "kind": "field",
+      "offset": "0x140",
+      "note": "mixer track: s32, 2 = input was added in this chunk (FL sets it after adding a channel's buffer)"
+    },
+    "splice_tabs_draw_item": {
+      "kind": "function",
+      "offset": "0x10f1b50",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TTabs' draw item (selector + 0x508): (tabs x0, selector x1, index w2, rect x3/x4, anim s0). Hooked: Splice's mark on the SPLICE tab"
+    },
+    "splice_tabs_item_state": {
+      "kind": "function",
+      "offset": "0x10fa620",
+      "signature": "fd7bbfa9fd030091f34fbfa9130840f9",
+      "note": "(list = *(tabs + 0xc0), index among the shown tabs) -> TDataBrowserState"
+    },
+    "splice_dib_wrap": {
+      "kind": "function",
+      "offset": "0x45f870",
+      "signature": "fd7bbfa9fd030091ff4307d1e01b00f9",
+      "note": "TDIB over memory FL didn't allocate: (class, 1, bits, width, height, stride, bpp) -> TDIB, as FL's paint wraps the frame (0x42309c)"
+    },
+    "splice_dib_draw_to": {
+      "kind": "function",
+      "offset": "0x466e80",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(src, dst, x, y, srcRect by value, alpha): alpha 0x100 = premultiplied source-over (kernel 0x1384ffc), clipped to dst's clip; both 32-bit"
+    },
+    "splice_dib_class": {
+      "kind": "global_data",
+      "offset": "0x1661c30",
+      "note": "TDIB's class, splice_dib_wrap's first argument"
+    },
+    "splice_ui_metrics": {
+      "kind": "global_pointer",
+      "offset": "0x24a2ff8",
+      "note": "the metrics record FL's tab draw reads (metrics_scale, metrics_corner)"
+    },
+    "splice_tabs_layout": {
+      "kind": "global_data",
+      "offset": "0x149b4b8",
+      "signature": "8f3843d5ffffdfbf00000041000080410000a040000080400000003f0000000000004040000020410000004000009842000048420000c0410000a041",
+      "note": "the constants of the tab draw's layout that logo_mask.m ports: Trunc's -0.49999996, then floats 8, 16, 5, 4, 0.5, 0, 3, 10, 2, 76, 50, 24, 20. Only its signature is used"
+    },
+    "splice_ttabs_list": {
+      "kind": "field",
+      "offset": "0xc0",
+      "note": "TTabs: the tab list splice_tabs_item_state takes"
+    },
+    "splice_ttabs_selector": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "TTabs: its TTabSelector"
+    },
+    "splice_ttabs_hover": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "TTabs: i32 item under the mouse, -1 none"
+    },
+    "splice_ttabs_text_color": {
+      "kind": "field",
+      "offset": "0x4c",
+      "note": "TTabs: u32 colour of a plain tab's icon and text"
+    },
+    "splice_ttabs_icon_mode": {
+      "kind": "field",
+      "offset": "0x6c",
+      "note": "TTabs: u8 0 by room, 1 icons, else text"
+    },
+    "splice_ttabs_style": {
+      "kind": "field",
+      "offset": "0x6d",
+      "note": "TTabs: u8 0 the Browser's strip, 1 the notification panel's (text only)"
+    },
+    "splice_selector_selected": {
+      "kind": "field",
+      "offset": "0x470",
+      "note": "TTabSelector: i32 selected item"
+    },
+    "splice_selector_count": {
+      "kind": "field",
+      "offset": "0x4e8",
+      "note": "TTabSelector: u32 FL lights a tab only when this is above 1"
+    },
+    "splice_selector_font": {
+      "kind": "field",
+      "offset": "0x3f0",
+      "note": "TTabSelector: the TQuickFont of the captions"
+    },
+    "splice_state_color": {
+      "kind": "field",
+      "offset": "0x14",
+      "note": "TDataBrowserState: u32 the tab's colour (lit icon and text)"
+    },
+    "splice_dib_bpp": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "TDIB: i32 bits per pixel"
+    },
+    "splice_browser_ttabs": {
+      "kind": "field",
+      "offset": "0x1b8",
+      "note": "browser: its TTabs (the strip: splice_ttabs_selector, splice_ttabs_icon_mode)"
+    }
+  }
+}
