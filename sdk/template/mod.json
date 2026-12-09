@@ -1,0 +1,15 @@
+{
+  "manifest": 1,
+  "id": "template",
+  "name": "Template",
+  "version": "0.1.0",
+  "description": "A starting point: one command, one setting, one menu item, one event.",
+  "author": "",
+  "homepage": "",
+  "api": "0.2",
+  "platform": "0.1.0",
+  "settings": [
+    {"key": "template.greeting", "label": "Greeting", "type": "text", "default": "Hello from a Fruity Mods mod",
+     "help": "What Mods > Template > Say hello shows."}
+  ]
+}
