@@ -1,0 +1,251 @@
+{
+  "build": "26.2.0.5708",
+  "engine_sha256": "aa5fd2ee3e415c9c79f18ebf2424dca8a947f5ec66b2edf9d2bfbe3b1377003c",
+  "slice": "arm64",
+  "items": {
+    "ara_ticks_to_ms": {
+      "kind": "function",
+      "offset": "0x8cc620",
+      "signature": "fd7bbfa9fd030091e827bf6d0940601e",
+      "note": "(ticks double, 1) -> milliseconds through the song's tempo map (transport.getSongPos uses it); other flags: pattern time at the project tempo"
+    },
+    "ara_clip_offset_to_frames": {
+      "kind": "function",
+      "offset": "0x589540",
+      "signature": "fd7bbfa9fd030091014440fd0008611e",
+      "note": "(offset double, sample) -> frames: offset * sample[+0x88] * sample[+0x1a0] * 0.001; converts a clip's start/end offset"
+    },
+    "ara_clip_has_start_offset": {
+      "kind": "function",
+      "offset": "0x8c6ae0",
+      "signature": "fd7bbfa9fd030091011c4039215c1853",
+      "note": "(clip) -> the clip's start offset counts (channel clips: >= 1/2048)"
+    },
+    "ara_sample_range_init": {
+      "kind": "function",
+      "offset": "0x584d70",
+      "signature": "fd7bbfa9fd0300911f0800f91f0000f9",
+      "note": "(range: 4 x u64) clears FL's sample range reader"
+    },
+    "ara_sample_range_ptr": {
+      "kind": "function",
+      "offset": "0x584950",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(range, sample, first, last) -> pointer to those frames (maps windows of a mapped file); FL's WAV writer 0x584570 reads 1M-frame windows"
+    },
+    "ara_sample_range_done": {
+      "kind": "function",
+      "offset": "0x584d90",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "(range) releases the reader's mapped window"
+    },
+    "ara_plugin_db_preset_path": {
+      "kind": "function",
+      "offset": "0x933000",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(var path: UnicodeString, name: UnicodeString, 1): the plugin database file of a plug-in by name (ilmcp.addEffect's lookup)"
+    },
+    "ara_undo_save_insert_effect": {
+      "kind": "function",
+      "offset": "0x5380f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(undoMgr, name: UnicodeString, mixer track, slot): FL's 'insert effect plugin' entry, saved before the slot changes"
+    },
+    "ara_sample_format_bytes": {
+      "kind": "global_data",
+      "offset": "0x1df2984",
+      "note": "u8 table: bytes per sample by TWAVSample format index (+0x79): 2, 4, 8, 1, 2, 3"
+    },
+    "ara_clip_start_offset": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "clip: float start offset (ara_clip_offset_to_frames)"
+    },
+    "ara_clip_end_offset": {
+      "kind": "field",
+      "offset": "0x1c",
+      "note": "clip: float end offset"
+    },
+    "ara_clip_pool_key": {
+      "kind": "field",
+      "offset": "0x54",
+      "note": "clip: u32 key of a per-clip sample in the channel's sample pool (0 = the channel's own sample)"
+    },
+    "ara_channel_sample": {
+      "kind": "field",
+      "offset": "0x328",
+      "note": "channel: its sample, a TChanWAVSample (FLP event 196 is its +0xb0)"
+    },
+    "ara_channel_name": {
+      "kind": "field",
+      "offset": "0x30",
+      "note": "channel: UnicodeString name as the Channel rack shows it (seen live on three audio channels)"
+    },
+    "ara_channel_color": {
+      "kind": "field",
+      "offset": "0x58",
+      "note": "channel: u32 colour, FL's native 0x00BBGGRR (equals the script's channel_info colour)"
+    },
+    "ara_channel_stretch_time": {
+      "kind": "field",
+      "offset": "0x2d8",
+      "note": "audio clip channel: float, time stretching's target length in 1/192 beats (the sample's own length at the project tempo when not stretched; 0 = off). Seen live across the sandbox's 33 audio channels"
+    },
+    "ara_channel_stretch_pitch": {
+      "kind": "field",
+      "offset": "0x2dc",
+      "note": "audio clip channel: s32, time stretching's pitch in cents (0 = none; -800..1200 seen)"
+    },
+    "ara_channel_stretch_mode": {
+      "kind": "field",
+      "offset": "0x368",
+      "note": "audio clip channel: s32, time stretching's mode index (0 on most, 9 on two)"
+    },
+    "ara_sample_channels": {
+      "kind": "field",
+      "offset": "0x78",
+      "note": "TWAVSample: u8 channel count"
+    },
+    "ara_sample_format": {
+      "kind": "field",
+      "offset": "0x79",
+      "note": "TWAVSample: u8 format index (0 integer PCM, else IEEE float); bytes from ara_sample_format_bytes"
+    },
+    "ara_sample_frame_shift": {
+      "kind": "field",
+      "offset": "0x7c",
+      "note": "TWAVSample: s32 log2 of the frame size in bytes"
+    },
+    "ara_sample_rate": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "TWAVSample: double sample rate"
+    },
+    "ara_sample_frames": {
+      "kind": "field",
+      "offset": "0x98",
+      "note": "TWAVSample: s64 frame count (empty below 1)"
+    },
+    "ara_sample_file": {
+      "kind": "field",
+      "offset": "0xb0",
+      "note": "TWAVSample: UnicodeString file name"
+    },
+    "ara_slot_holder": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "TPluginRack (mixer slot): the plug-in holder (TFruityPlugGuard)"
+    },
+    "ara_holder_intf": {
+      "kind": "field",
+      "offset": "0x48",
+      "note": "plug-in holder: its interface; method +0x20 returns the FL plug-in instance (0x6ed4e0, 0x6eb1a0)"
+    },
+    "ara_intf_get_plug": {
+      "kind": "field",
+      "offset": "0x20",
+      "note": "plug-in holder interface: method slot returning the TFruityPlug"
+    },
+    "ara_rack_load_preset": {
+      "kind": "field",
+      "offset": "0x1b8",
+      "note": "TPluginRack VMT slot (0x409730 -> TExPlugin 0x3fd3a0): (rack, kind, file: UnicodeString, 0, 1, 1) loads a plug-in into the slot; every insert, replace, delete and FL's undo of them"
+    },
+    "ara_wrapper_hosted": {
+      "kind": "field",
+      "offset": "0x50c0",
+      "note": "TFruityWrapper (wrapper image): the hosted TBaseAudioPlugin (TVST3Plugin, TBridgedPlugin, ...)"
+    },
+    "ara_generic_plugin": {
+      "kind": "field",
+      "offset": "0x7a8",
+      "note": "TGenericPlugin (wrapper image, FL's AU plug-in): the format library's il::IAudioPlugin* (auwrapper_x64.dylib's MyAudioPlugin)"
+    },
+    "ara_au_unit": {
+      "kind": "field",
+      "offset": "0x828",
+      "note": "auwrapper_x64.dylib's MyAudioPlugin (C++, RTTI 13MyAudioPlugin): the AudioUnit FL opened through its AUGraph"
+    },
+    "ara_vst3_component": {
+      "kind": "field",
+      "offset": "0x818",
+      "note": "TVST3Plugin: IComponent*"
+    },
+    "ara_vst3_processor": {
+      "kind": "field",
+      "offset": "0x820",
+      "note": "TVST3Plugin: IAudioProcessor*"
+    },
+    "ara_vst3_lock": {
+      "kind": "field",
+      "offset": "0x928",
+      "note": "TVST3Plugin: its lock object, held around process (VMT +0xc8 Enter, +0xd0 Leave)"
+    },
+    "ara_lock_enter": {
+      "kind": "field",
+      "offset": "0xc8",
+      "note": "FL lock object VMT slot: Enter"
+    },
+    "ara_lock_leave": {
+      "kind": "field",
+      "offset": "0xd0",
+      "note": "FL lock object VMT slot: Leave"
+    },
+    "ara_vst3_processing": {
+      "kind": "field",
+      "offset": "0x98c",
+      "note": "TVST3Plugin: u8 setProcessing state"
+    },
+    "ara_vst3_active": {
+      "kind": "field",
+      "offset": "0x98d",
+      "note": "TVST3Plugin: u8 setActive state"
+    },
+    "ara_vst3_sample_rate": {
+      "kind": "field",
+      "offset": "0x6dc",
+      "note": "TVST3Plugin: s32 sample rate"
+    },
+    "ara_vst3_song_samples": {
+      "kind": "field",
+      "offset": "0x700",
+      "note": "TVST3Plugin: s32 song position in samples (ProcessContext.projectTimeSamples)"
+    },
+    "ara_vst3_bar_steps": {
+      "kind": "field",
+      "offset": "0x6f0",
+      "note": "TVST3Plugin: s32 steps per bar FL gives the plug-in (time signature numerator x steps per beat)"
+    },
+    "ara_vst3_beat_steps": {
+      "kind": "field",
+      "offset": "0x6f4",
+      "note": "TVST3Plugin: s32 steps per beat (1, 2, 4, 8: beat unit 16, 8, 4, 2)"
+    },
+    "ara_tempo_milli_bpm": {
+      "kind": "global_int",
+      "offset": "0x1e615b0",
+      "note": "s32 project tempo in bpm x 1000 (mixer.getCurrentTempo, 0x916be0)"
+    },
+    "ara_undo_fx_inserted_vmt": {
+      "kind": "global_data",
+      "offset": "0x169ad88",
+      "note": "TUndoEvent_InsertedFXPlug's method table (class name at +24): FL's undo of an effect insert"
+    },
+    "ara_undo_fx_replaced_vmt": {
+      "kind": "global_data",
+      "offset": "0x169ac98",
+      "note": "TUndoEvent_ReplacedFXPlug's method table: FL's undo of an effect replace"
+    },
+    "ara_undo_fx_apply": {
+      "kind": "field",
+      "offset": "0xd0",
+      "note": "undo event VMT slot: apply(event, redo) (0x5454e0 for both FX events): re-makes the slot's plug-in through the rack's +0x1b8"
+    },
+    "ara_sample_free_data": {
+      "kind": "function",
+      "offset": "0x5850a0",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "FreeData(sample, keepLength): frees the mapping and the frames at +0x90; every replacement of a TWAVSample's frames and its Destroy call it first"
+    }
+  }
+}

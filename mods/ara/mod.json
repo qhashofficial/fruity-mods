@@ -1,0 +1,35 @@
+{
+  "manifest": 1,
+  "id": "ara",
+  "name": "ARA2 Support",
+  "version": "0.1.0",
+  "description": "A Playlist track's audio clips edited in an ARA plug-in on the track's mixer strip.",
+  "author": "Fruity Mods",
+  "api": "0.2",
+  "order": 20,
+  "internal_abi": "@INTERNAL_ABI@",
+  "fl_builds": [
+    "26.2.0.5708"
+  ],
+  "library": "ara.dylib",
+  "objc_prefix": "FLMARA",
+  "settings": [
+    {
+      "key": "ara.format",
+      "label": "Format for Edit with",
+      "type": "choice",
+      "default": "vst3",
+      "options": [
+        [
+          "vst3",
+          "VST3"
+        ],
+        [
+          "au",
+          "Audio Unit"
+        ]
+      ],
+      "help": "The plug-in Edit with puts on a track when an ARA plug-in such as Melodyne is installed both as a VST3 and as an Audio Unit. Either edits the same way."
+    }
+  ]
+}
