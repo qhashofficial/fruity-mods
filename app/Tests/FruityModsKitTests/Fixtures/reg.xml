@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XMLReg>
+  <Key Name="Key1">
+    <Key Name="HKEY_CURRENT_USER">
+      <Key Name="Software">
+        <Key Name="Image-Line">
+          <Key Name="Shared">
+            <Key Name="Plugins">
+              <Key Name="Edison">
+                <Key Name="MRU">
+                  <Value Name="0" Type="2">/Users/x/Samples/edison.wav</Value>
+                </Key>
+              </Key>
+            </Key>
+          </Key>
+          <Key Name="FL Studio 25">
+            <Key Name="MRU">
+              <Value Name="0" Type="2">/Users/x/Old/old.flp</Value>
+            </Key>
+          </Key>
+          <Key Name="FL Studio 26">
+            <Key Name="General">
+              <Value Name="Something" Type="2">1</Value>
+            </Key>
+            <Key Name="MRU">
+              <Value Name="2" Type="2">/Users/x/Música/Ünï &quot;Beat&quot; &amp; more.flp</Value>
+              <Value Name="0" Type="2">/Users/x/Music/My Song.flp</Value>
+              <Value Name="1" Type="2">/Volumes/Ext/Live set.flp</Value>
+              <Value Name="3" Type="2"/>
+            </Key>
+          </Key>
+        </Key>
+      </Key>
+    </Key>
+  </Key>
+</XMLReg>
