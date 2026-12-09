@@ -1,0 +1,280 @@
+{
+  "manifest": 1,
+  "id": "radial",
+  "name": "Radial Tools",
+  "version": "0.1.0",
+  "description": "Control + middle mouse button over the Playlist or the Piano roll opens a ring of FL's tools at the pointer, one wedge per tool.",
+  "author": "Fruity Mods",
+  "homepage": "",
+  "api": "0.2",
+  "platform": "0.1.0",
+  "fl_builds": [
+    "26.2.0.5708"
+  ],
+  "capabilities": [
+    "paint"
+  ],
+  "depends": [],
+  "order": 30,
+  "library": "radial.dylib",
+  "settings": [
+    {
+      "key": "radial.trigger",
+      "label": "Opens with",
+      "type": "choice",
+      "default": "control+middle",
+      "options": [
+        [
+          "control+middle",
+          "Control + middle button"
+        ],
+        [
+          "command+middle",
+          "Command + middle button"
+        ],
+        [
+          "shift+middle",
+          "Shift + middle button"
+        ]
+      ],
+      "help": "Over the Playlist and the Piano roll. Control + middle is free in FL (it pans like the middle button alone); Command + middle replaces FL's vertical zoom drag. Option + middle stays FL's."
+    },
+    {
+      "key": "radial.size",
+      "label": "Menu size",
+      "type": "choice",
+      "default": "medium",
+      "options": [
+        [
+          "small",
+          "Small"
+        ],
+        [
+          "medium",
+          "Medium"
+        ],
+        [
+          "large",
+          "Large"
+        ]
+      ],
+      "help": "The ring's radius and how far the pointer travels to pick a tool."
+    },
+    {
+      "key": "radial.tap",
+      "label": "Tap length",
+      "type": "choice",
+      "default": "300",
+      "options": [
+        [
+          "200",
+          "0.2 s"
+        ],
+        [
+          "300",
+          "0.3 s"
+        ],
+        [
+          "400",
+          "0.4 s"
+        ],
+        [
+          "500",
+          "0.5 s"
+        ]
+      ],
+      "help": "A press let go sooner than this, without moving, keeps the ring open for a click."
+    },
+    {
+      "key": "radial.threshold",
+      "label": "Move to pick",
+      "type": "choice",
+      "default": "4",
+      "options": [
+        [
+          "2",
+          "2 points"
+        ],
+        [
+          "4",
+          "4 points"
+        ],
+        [
+          "6",
+          "6 points"
+        ],
+        [
+          "8",
+          "8 points"
+        ]
+      ],
+      "help": "How far the pointer moves from the press before a wedge lights up and can be picked."
+    },
+    {
+      "key": "radial.show_name",
+      "label": "Tool name in the center",
+      "type": "bool",
+      "default": true,
+      "help": "Shows the name of the tool under the pointer in the ring's center, in FL's menu font."
+    },
+    {
+      "key": "radial.shadow",
+      "label": "Shadow",
+      "type": "bool",
+      "default": true,
+      "help": "A soft shadow around the ring."
+    },
+    {
+      "type": "section",
+      "label": "Editors"
+    },
+    {
+      "key": "radial.playlist",
+      "label": "Playlist",
+      "type": "bool",
+      "default": true,
+      "help": "The ring opens over the Playlist."
+    },
+    {
+      "key": "radial.piano_roll",
+      "label": "Piano roll",
+      "type": "bool",
+      "default": true,
+      "help": "The ring opens over the Piano roll's notes."
+    },
+    {
+      "type": "section",
+      "label": "Tools in the Playlist's ring"
+    },
+    {
+      "key": "radial.show_draw",
+      "label": "Draw",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_paint",
+      "label": "Paint",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_delete",
+      "label": "Delete",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_mute",
+      "label": "Mute",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_slip",
+      "label": "Slip",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_slice",
+      "label": "Slice",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_select",
+      "label": "Select",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_zoom",
+      "label": "Zoom",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.show_playback",
+      "label": "Playback",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "type": "section",
+      "label": "Tools in the Piano roll's ring"
+    },
+    {
+      "key": "radial.pr_show_draw",
+      "label": "Draw",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_paint",
+      "label": "Paint",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_step",
+      "label": "Paint in drum sequencer mode",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_delete",
+      "label": "Delete",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_mute",
+      "label": "Mute",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_slice",
+      "label": "Slice",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_select",
+      "label": "Select",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_zoom",
+      "label": "Zoom",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    },
+    {
+      "key": "radial.pr_show_playback",
+      "label": "Playback",
+      "type": "bool",
+      "default": true,
+      "help": ""
+    }
+  ]
+}
