@@ -1,0 +1,360 @@
+{
+  "build": "26.2.0.5708",
+  "engine_sha256": "aa5fd2ee3e415c9c79f18ebf2424dca8a947f5ec66b2edf9d2bfbe3b1377003c",
+  "slice": "arm64",
+  "items": {
+    "sync_playlist_add_file": {
+      "kind": "function",
+      "offset": "0x2c35d0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(playlistForm, track, path, insertTrack, flags, mixer) -> 1 when handled: FL's instrument/audio track from a file (drop on a header, Add instrument, Track mode); insertTrack 0 keeps the given track and its group byte; flags bit 0 no editor, bit 1 ignore Option; needs the form in Playlist mode (+0xd24 == 2)"
+    },
+    "sync_channel_assign_free_mixer": {
+      "kind": "function",
+      "offset": "0x833b50",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(chan, keepInstrumentTrack, showMixer): FL gives the channel the first free insert (0x575b00) and names that strip after it (0x833c50); called by 0x3b7a60 with mixer -1"
+    },
+    "sync_instrument_pattern_clip": {
+      "kind": "function",
+      "offset": "0x23b630",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(arr, track, channel): first empty pattern made current, named and colored like the channel, linked to it (TPatInfo +0x18), a one-bar clip on the track at FL's place (0x23b2c0)"
+    },
+    "sync_add_instrument": {
+      "kind": "function",
+      "offset": "0x21e2f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(arr, path, flags) -> int: FL's Add instrument (its + and menu items): the first free track, then 0x227150"
+    },
+    "sync_channel_new": {
+      "kind": "function",
+      "offset": "0x840260",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(index, a, b) -> channel: FL's NewChannel; its channel clone passes (source + 1, 0, 0)"
+    },
+    "sync_channel_copy_prepare": {
+      "kind": "function",
+      "offset": "0x6e9e00",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4300d1",
+      "note": "(source channel): FL's clone calls it before the new channel (ChanCloneActionExecute 0x9b42a0)"
+    },
+    "sync_channel_copy_flags": {
+      "kind": "function",
+      "offset": "0x6ea250",
+      "signature": "fd7bbfa9fd030091f353bfa9ff8300d1",
+      "note": "(new channel, flag): flag = (*(u32 *)(*(source + 0xa0) + 0x34) & 4) != 0"
+    },
+    "sync_channel_copy_state": {
+      "kind": "function",
+      "offset": "0x841590",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(source, new, 1): the channel's state with its plug-in's"
+    },
+    "sync_channel_unique_name": {
+      "kind": "function",
+      "offset": "0x826550",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(chan, var out: UnicodeString, name): the name made unique in the rack (FL's #2 rule)"
+    },
+    "sync_undo_save_inserted_channel": {
+      "kind": "function",
+      "offset": "0x537ff0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(undoMgr, name, channel, withPlaylist, 0): SaveUndo with the inserted-channel record"
+    },
+    "sync_channel_index": {
+      "kind": "field",
+      "offset": "0x7e4",
+      "note": "channel: s32 its global index"
+    },
+    "sync_channel_name": {
+      "kind": "field",
+      "offset": "0x30",
+      "note": "channel: UnicodeString name"
+    },
+    "sync_channel_vmt_set_name": {
+      "kind": "field",
+      "offset": "0x138",
+      "note": "channel VMT slot: SetName(chan, name)"
+    },
+    "sync_channel_editor_pos": {
+      "kind": "field",
+      "offset": "0xa0",
+      "note": "channel: its editor form record (+0x20 position, +0x34 flags), copied by FL's clone"
+    },
+    "sync_pattern_info": {
+      "kind": "global_data",
+      "offset": "0x21c42c0",
+      "note": "TPatInfo of pattern 0, stride pattern_stride: +0x00 name, +0x08 color, +0x18 linked channel"
+    },
+    "sync_pattern_byte": {
+      "kind": "field",
+      "offset": "0xcc",
+      "note": "TPatInfo: the mod's sync flag (1 on), in the record's end padding (+0xcc..0xcf), which FL never writes and copies with the record (clone, Make unique, moves, its Patterns undo snapshot; the padding bytes +0x15 and +0x89 are carried the same way)"
+    },
+    "sync_project_save_file": {
+      "kind": "function",
+      "offset": "0x4a1910",
+      "signature": "fd7bbfa9fd030091ff830ad1e00300f9",
+      "note": "(path, kind, a, flags) -> 0 when saved: FL writes path + a suffix, checks it, renames it over path (projects, mixer states)"
+    },
+    "sync_pattern_current": {
+      "kind": "global_int",
+      "offset": "0x1df3ab8",
+      "note": "FL's current pattern"
+    },
+    "sync_pattern_jump": {
+      "kind": "function",
+      "offset": "0x5ee270",
+      "signature": "fd7bbfa9fd030091f34fbfa9f303002a",
+      "note": "(pattern): FL makes that pattern current, as its pattern picker does (selects its channel when FL's option says so)"
+    },
+    "sync_pattern_set_name": {
+      "kind": "function",
+      "offset": "0x5e4ea0",
+      "signature": "fd7bbfa9fd030091f34fbfa9f303002a",
+      "note": "(pattern, name)"
+    },
+    "sync_pattern_set_color": {
+      "kind": "function",
+      "offset": "0x5e5400",
+      "signature": "fd7bbfa9fd030091e203002a031a80d2",
+      "note": "(pattern, color)"
+    },
+    "sync_stepseq_form": {
+      "kind": "global_pointer",
+      "offset": "0x21c2dc0",
+      "note": "TStepSeqForm (the Channel rack)"
+    },
+    "sync_stepseq_refresh": {
+      "kind": "function",
+      "offset": "0x4e56b0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(stepSeqForm, 1, 1): the rack's refresh after channels changed"
+    },
+    "sync_plugin_picker_pick": {
+      "kind": "function",
+      "offset": "0x6a8b40",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(pickerForm, how): loads the picked item; a generator with a negative target becomes a new channel, an effect goes to FL's current mixer track"
+    },
+    "sync_plugin_picker_form": {
+      "kind": "global_pointer",
+      "offset": "0x21f7eb8",
+      "note": "TPlugListForm while the picker is up; target at +0xa08 (s64)"
+    },
+    "sync_picker_target": {
+      "kind": "field",
+      "offset": "0xa08",
+      "note": "TPlugListForm: s64 what a pick goes to (negative: a new channel or FL's current mixer track; 0x70000000+: a mixer slot; else a channel's plug-in)"
+    },
+    "sync_picker_items": {
+      "kind": "field",
+      "offset": "0xa20",
+      "note": "TPlugListForm: the list of its items (TList: +8 the pointers, +0x10 the count); an item: +8 kind (0 generator, 1 effect, 100 channel, 200 pattern, negative: none), +0x18 its preset file (0x6a8b40)"
+    },
+    "sync_picker_index": {
+      "kind": "field",
+      "offset": "0xa28",
+      "note": "TPlugListForm: s32 the item under the mouse, the one 0x6a8b40 loads (-1 none)"
+    },
+    "sync_playlist_clone_selected": {
+      "kind": "function",
+      "offset": "0x2295c0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(arr, options): FL's Clone of the selected tracks; bit 0 patterns, 1 audio clips, 2 effects, 3 automations, 4 mixer routing, 5 grouped tracks"
+    },
+    "sync_mixer_state_copy": {
+      "kind": "function",
+      "offset": "0x22dda0",
+      "signature": "fd7bbfa9fd030091f353bfa9ff0309d1",
+      "note": "(unused, src, dst): a strip's state (effects, fader, pan) through a file in FL's undo folder, after FL's entry mixer state"
+    },
+    "sync_mixer_routing_copy": {
+      "kind": "function",
+      "offset": "0x554560",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(src, dst, 7): a strip's sends copied to another"
+    },
+    "sync_object_free": {
+      "kind": "function",
+      "offset": "0x18890",
+      "signature": "fd7bbfa9fd030091e20300aa5f0000f1",
+      "note": "(object): FPC's Free, as FL frees its menu items"
+    },
+    "sync_form_add_instrument_menu": {
+      "kind": "field",
+      "offset": "0x2ce8",
+      "note": "TFruityLoopsMainForm.AddInstrumentMenu (TQuickPopupMenu); its items under menu +0x80"
+    },
+    "sync_quick_popup_menu_vmt": {
+      "kind": "global_data",
+      "offset": "0x16eaee0",
+      "note": "TQuickPopupMenu's class (VMT): its constructor Create(vmt, 1, owner) at +0x188 (0x644af0), Popup at +0x1e0; its items under menu +0x80"
+    },
+    "sync_stepseq_top_panel": {
+      "kind": "field",
+      "offset": "0x958",
+      "note": "TStepSeqForm.TopPanel: the Channel rack's caption bar (TNewCaption)"
+    },
+    "sync_caption_on_paint": {
+      "kind": "field",
+      "offset": "0x6b8",
+      "note": "TNewCaption: its OnPaint (code, data at +8), called at the end of its Paint (0x70fff0); TStepSeqForm publishes none, FL leaves it empty"
+    },
+    "sync_channel_target_wheel": {
+      "kind": "field",
+      "offset": "0x840",
+      "note": "channel: its Target mixer track wheel in the Channel rack (TVectorDigiWheel, 0x832ea0)"
+    },
+    "sync_clip_caption_draw": {
+      "kind": "function",
+      "offset": "0x324970",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(helper, a1, rect: left|top<<32, right|bottom<<32, rect2 x2, w6, w7; stack: [sp] text color, [sp+4] the title's right limit; s0 a float): a clip's caption, the last call of 0x2e38a0 per clip (the Playlist grid and FL's pickers); the clip's record copied at helper +0x54"
+    },
+    "sync_step_set": {
+      "kind": "function",
+      "offset": "0x5e8fa0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(steps, step, on, refresh, velocity): a step of FL's current pattern; steps = *(chan + 0x800), its channel object at +0x468 (FL loads it as a pointer)"
+    },
+    "sync_paint_add": {
+      "kind": "function",
+      "offset": "0x2dc0e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(panel, mode) -> -1 when nothing added: the paint tool's add (Piano roll and Playlist); form at panel +0x448 (+0xd24 1: Piano roll), the new record at *(panel + 0x648)"
+    },
+    "sync_ticks_per_step": {
+      "kind": "global_int",
+      "offset": "0x1e61644",
+      "note": "ticks per step (a beat is this times steps per beat)"
+    },
+    "sync_steps_per_beat": {
+      "kind": "global_int",
+      "offset": "0x1e6160c",
+      "note": "steps per beat"
+    },
+    "sync_pattern_colored": {
+      "kind": "field",
+      "offset": "0x14",
+      "note": "TPatInfo: u8, 1 when the pattern has a color of its own (FL's color setter 0x5e5400 compares with FL's default pattern color 0x249d238)"
+    },
+    "sync_pattern_default_color": {
+      "kind": "global_int",
+      "offset": "0x249d238",
+      "note": "FL's default pattern color (u32, the low 24 bits compared by the color setter 0x5e5400); dev only"
+    },
+    "sync_caption_record": {
+      "kind": "field",
+      "offset": "0x54",
+      "note": "clip caption helper (0x324970's x0): a copy of the clip's record (its source u16 at +6)"
+    },
+    "sync_caption_dib": {
+      "kind": "field",
+      "offset": "0xc8",
+      "note": "clip caption helper: the TDIBmp the caption is drawn into (0x324970 sets its draw mode with 0x461e00)"
+    },
+    "sync_clip_start_offset": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "Playlist clip: i32 start inside its pattern (ticks); -1 with end -1: the clip follows its pattern's length (FL's file event 233 holds the same record)"
+    },
+    "sync_clip_end_offset": {
+      "kind": "field",
+      "offset": "0x1c",
+      "note": "Playlist clip: i32 end inside its pattern (ticks); a resized pattern clip has start 0, end its length (FL recomputes the length of a -1/-1 clip from its pattern after an undo)"
+    },
+    "sync_playlist_grid_paint": {
+      "kind": "function",
+      "offset": "0x2eb650",
+      "signature": "fd7bbfa9fd030091f353bfa9ffc300d1",
+      "note": "(grid): TEventPanel_AU's Paint (VMT +0x460): the Playlist's clip grid"
+    },
+    "sync_menu_items": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "a popup menu's root item"
+    },
+    "sync_channel_takes_mixer": {
+      "kind": "function",
+      "offset": "0x833990",
+      "signature": "fd7bbfa9fd030091f353bfa9ff8303d1",
+      "note": "(channel) -> char: FL asks for a mixer track for this channel (not types 3 and 5, not a plug-in without audio out); FL's track clone tests each new channel with it before 0x833b50 (0x22c870)"
+    },
+    "sync_playlist_lock": {
+      "kind": "global_data",
+      "offset": "0x21fb920",
+      "note": "pointer to the lock object FL holds around clip list edits (its single-clip move 0x2bca8c..0x2bcf60, its paint tool's add, its undo's clip list swap)"
+    },
+    "sync_lock_enter": {
+      "kind": "function",
+      "offset": "0xbf08e0",
+      "signature": "fd7bbfa9fd030091e10300aae00301aa",
+      "note": "(lock): Enter, the lock's VMT +0xc8"
+    },
+    "sync_lock_leave": {
+      "kind": "function",
+      "offset": "0xbf0910",
+      "signature": "fd7bbfa9fd030091e10300aae00301aa",
+      "note": "(lock): Leave, the lock's VMT +0xd0"
+    },
+    "sync_editor_flags": {
+      "kind": "field",
+      "offset": "0x34",
+      "note": "a channel's editor record (channel + sync_channel_editor_pos): u32 flags, bit 2 read by FL's channel clone (0x9b42a0) for the copy's flags"
+    },
+    "sync_tlist_items": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "FPC TList: pointer to its item array"
+    },
+    "sync_tlist_count": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "FPC TList: s32 item count"
+    },
+    "sync_picker_item_kind": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "plugin picker item: s32 kind, 0 generator, 1 effect, negative none"
+    },
+    "sync_picker_item_path": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "plugin picker item: UnicodeString, its preset file's path"
+    },
+    "sync_class_create": {
+      "kind": "field",
+      "offset": "0x188",
+      "note": "an FPC class VMT: TComponent.Create(AOwner) (FL creates its TQuickPopupMenus so)"
+    },
+    "sync_steps_channel": {
+      "kind": "field",
+      "offset": "0x468",
+      "note": "a channel's step list (channel + 0x800): pointer to its channel object (FL's step setter 0x5e8fa0 loads it so)"
+    },
+    "sync_paint_form": {
+      "kind": "field",
+      "offset": "0x448",
+      "note": "FL's paint tool's panel (0x2dc0e0's x0): its TEventEditForm (Piano roll when form_mode is 1)"
+    },
+    "sync_paint_record": {
+      "kind": "field",
+      "offset": "0x648",
+      "note": "FL's paint tool's panel: pointer to the record it adds (a note's channel the u16 at +6)"
+    },
+    "sync_pattern_link": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "TPatInfo: s32 the channel FL linked the pattern to (an instrument track's pattern), -1 none"
+    },
+    "sync_open_file": {
+      "kind": "function",
+      "offset": "0x39be50",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(x0, path: UnicodeString, flags): FL's open of any file; a project through 0x4a1bc0 at 0x39c81c, its loader resetting the history; callers: the user's open 0x7719e0, File > New and templates 0x39f8d0, FL's own reloads (0xa4e70 sample rate, 0x3b8640, 0x3c95b0, 0x3eb224)"
+    }
+  }
+}
