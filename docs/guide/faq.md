@@ -43,7 +43,8 @@ Yes, in C with the [SDK](../../sdk/README.md): one header, a template and the ma
 with `mod.json` and a dylib.
 
 **Is it open source?**
-The platform and app are private for now. The SDK is MIT.
+Not yet: the source of the platform, the app and the first-party mods is public, but they have no open-source licence
+yet. The SDK is MIT.
 
 **Does the SPLICE tab need a Splice account?**
 Splice Sounds is Splice's plug-in: searching and downloading need your Splice account, signed in on its own page in

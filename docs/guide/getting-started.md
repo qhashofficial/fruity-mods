@@ -7,11 +7,14 @@ FL settings, plug-ins and projects.
 
 You need an Apple Silicon Mac with macOS 13 or later, FL Studio 2026 build 26.2.0.5708 and your own FL licence.
 
-The repository is private for now, so you download through the GitHub CLI. Sign in once with `gh auth login`, then:
+In Terminal:
 
 ```
-gh release download --repo qhashofficial/fruity-mods --pattern get.sh --output - | bash -s -- --with sync,ara,radial
+curl -fsSL https://fruitymods.com/install | bash
 ```
+
+Add `-s -- --with sync,ara,radial,splice` after `bash` to install mods in the same go; otherwise add them later from
+the app's Library.
 
 The installer:
 

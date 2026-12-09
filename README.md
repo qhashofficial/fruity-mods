@@ -12,16 +12,20 @@ with mods opens in plain FL as an ordinary project.
 
 ## Install
 
-The repository is private for now, so the download goes through the GitHub CLI. Sign in once with `gh auth login`
-(an account with access to the repository), then run in Terminal:
+In Terminal:
 
 ```
-gh release download --repo qhashofficial/fruity-mods --pattern get.sh --output - | bash -s -- --with sync,ara,radial
+curl -fsSL https://fruitymods.com/install | bash
 ```
 
-The script checks your Mac, verifies the download's checksum, puts **Fruity Mods** in Applications, finds FL Studio
-and installs the three mods. Run the same line again to update. Once the repository is public, plain `curl` will do and
-`gh` won't be needed.
+The script checks your Mac, verifies the download's checksum, puts **Fruity Mods** in Applications, finds FL Studio and
+opens the app; install mods from its Library. To install mods in the same go, name them:
+
+```
+curl -fsSL https://fruitymods.com/install | bash -s -- --with sync,ara,radial,splice
+```
+
+Run the same line again to update.
 
 Requirements:
 
@@ -130,5 +134,5 @@ make install    # make dist, then install it as a user would
 
 ## Licence
 
-The platform, the app and the first-party mods are private for now; all rights reserved. The SDK in `sdk/` is MIT
+The platform, the app and the first-party mods have no open-source licence yet; all rights reserved. The SDK in `sdk/` is MIT
 (`sdk/LICENSE`). FL Studio is a trademark of Image-Line; Fruity Mods isn't made or endorsed by Image-Line.
