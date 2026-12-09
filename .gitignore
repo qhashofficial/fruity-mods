@@ -1,0 +1,10 @@
+*.dylib
+*.log
+build/
+.DS_Store
+test-projects/*.flp
+tools/dev/vendor/
+node_modules/
+__pycache__/
+test-projects/
+dist/
