@@ -1,0 +1,2288 @@
+{
+  "build": "26.2.0.5708",
+  "engine_sha256": "aa5fd2ee3e415c9c79f18ebf2424dca8a947f5ec66b2edf9d2bfbe3b1377003c",
+  "slice": "arm64",
+  "areas": {
+    "bit2_or_40": "Playlist (per arrangement, 500 tracks)",
+    "bit45": "mixer (used by 'increase nr of mixer tracks'); does NOT include track names",
+    "bit52": "likely mixer slot plugins ('insert effect plugin')",
+    "per_area_handlers": [
+      6,
+      7,
+      9,
+      11,
+      13,
+      35,
+      45,
+      48,
+      50,
+      52
+    ]
+  },
+  "items": {
+    "undo_save": {
+      "kind": "function",
+      "offset": "0x537330",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "SaveUndo(undoMgr, name: UnicodeString, areas: u64, mode: i32 = 1)"
+    },
+    "undo_goto_level": {
+      "kind": "function",
+      "offset": "0x536d50",
+      "signature": "fd7bbfa9fd030091f34fbfa9ff8307d1",
+      "note": "GotoLevel(undoMgr, level): undo (level up) and redo (level down) step by step"
+    },
+    "undo_step_back": {
+      "kind": "function",
+      "offset": "0x536d00",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "Undo one step = GotoLevel(mgr, level+1 or 1)"
+    },
+    "undo_apply_entry": {
+      "kind": "function",
+      "offset": "0x53a860",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4307d1",
+      "note": "Apply(entry) for each entry crossed by GotoLevel; hook point for mod payload"
+    },
+    "undo_entry_at": {
+      "kind": "function",
+      "offset": "0x5365e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "EntryAt(undoMgr, level)"
+    },
+    "mixer_peaks": {
+      "kind": "global_pointer",
+      "offset": "0x249c548",
+      "note": "float *: the mixer's peak levels, [track * 4] left, [track * 4 + 1] right, linear (mixer.getTrackPeaks 0x916270 reads it)"
+    },
+    "undo_manager": {
+      "kind": "global_pointer",
+      "offset": "0x21c3f80",
+      "note": "undoMgr; +0x18 entries array, +0x20 ring position, +0x24 current level, +0x28 count"
+    },
+    "playlist_target_track": {
+      "kind": "global_int",
+      "offset": "0x2111100",
+      "note": "Playlist track the track menu acts on"
+    },
+    "menu_add_item": {
+      "kind": "function",
+      "offset": "0x649fa0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "AddItem(menu, index, caption: UnicodeString, onClickCode, onClickData) -> item; FL's own helper for dynamic menus"
+    },
+    "menu_count": {
+      "kind": "function",
+      "offset": "0xc0a8e0",
+      "signature": "fd7bbfa9fd030091f34fbfa9015840f9",
+      "note": "Count(menuItem)"
+    },
+    "menu_insert": {
+      "kind": "function",
+      "offset": "0xc0ace0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Insert(menuItem, index, item)"
+    },
+    "menu_set_caption": {
+      "kind": "function",
+      "offset": "0xc0a5a0",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4303d1",
+      "note": "SetCaption(item, UnicodeString)"
+    },
+    "menu_set_checked": {
+      "kind": "function",
+      "offset": "0xc0a720",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "SetChecked(item, bool)"
+    },
+    "menu_set_enabled": {
+      "kind": "function",
+      "offset": "0xc0a790",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "SetEnabled(item, bool)"
+    },
+    "menu_set_visible": {
+      "kind": "function",
+      "offset": "0xc0a9e0",
+      "signature": "fd7bbfa9fd030091e20300aa40d84139",
+      "note": "SetVisible(item, bool)"
+    },
+    "menu_items": {
+      "kind": "function",
+      "offset": "0xc0a920",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "Items(menuItem, index)"
+    },
+    "playlist_current_arrangement": {
+      "kind": "function",
+      "offset": "0x21c6e0",
+      "signature": "fd7bbfa9fd030091801c01f000602691",
+      "note": "returns arr; tracks at arr+0x28+i*0x120"
+    },
+    "playlist_track_is_default": {
+      "kind": "function",
+      "offset": "0x22a020",
+      "signature": "fd7bbfa9fd030091e203012a032480d2",
+      "note": "IsDefault(arr, track) -> bool: the project saver (0x48eb60, call at 0x490430) writes no event 0xEE for a track whose name, color, icon, size, flags, grouped byte, +0xb0/+0xb1 and performance settings are FL's defaults; mode and links (+0xb4/+0xb8/+0xbc) aren't looked at"
+    },
+    "playlist_track_unassign": {
+      "kind": "function",
+      "offset": "0x22fd60",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Unassign(arr, track, flags): the track's mode to free; an instrument track asks 'Unlink channel and mixer track?' only with flags bit 1 (0x22fddc); no entry (0x227bf0 saves 'unassign track(s) mode' first)"
+    },
+    "playlist_set_mode_free_selected": {
+      "kind": "function",
+      "offset": "0x227bf0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Track mode -> free for selected tracks (SaveUndo 'unassign track(s) mode')"
+    },
+    "menu_item_tag": {
+      "kind": "field",
+      "offset": "0x28",
+      "note": "TComponent.Tag of a menu item"
+    },
+    "playlist_track_mode": {
+      "kind": "field",
+      "offset": "0xb4",
+      "note": "of rec = arr+0x28+i*0x120: 0 free, 1 audio track, 3 instrument track"
+    },
+    "main_form": {
+      "kind": "global_pointer",
+      "offset": "0x2111678",
+      "note": "TFruityLoopsMainForm instance"
+    },
+    "form_link_menu_item": {
+      "kind": "field",
+      "offset": "0x1db8",
+      "note": "TFruityLoopsMainForm.EEPLTrackLinkMenu (published field; Group with above track / Ungroup, Tag 0/1)"
+    },
+    "menu_item_parent": {
+      "kind": "field",
+      "offset": "0xc0",
+      "note": "TMenuItem parent (for the track menu's items: the menu's root, 35 items, Group at index 14)"
+    },
+    "playlist_track_selected": {
+      "kind": "field",
+      "offset": "0xe9",
+      "note": "byte at arr + 0xe9 + track*0x120 (1-based track): selected"
+    },
+    "playlist_track_stride": {
+      "kind": "field",
+      "offset": "0x120",
+      "note": "size of a Playlist track record"
+    },
+    "mixer_tracks": {
+      "kind": "global_data",
+      "offset": "0x21fbba8",
+      "note": "array of mixer tracks, stride 0x1570, index 0 = Master"
+    },
+    "mixer_track_stride": {
+      "kind": "field",
+      "offset": "0x1570",
+      "note": "size of a mixer track record"
+    },
+    "mixer_track_selected": {
+      "kind": "field",
+      "offset": "0x25",
+      "note": "byte: mixer track selected"
+    },
+    "mixer_current_track": {
+      "kind": "global_int",
+      "offset": "0x249c888",
+      "note": "current mixer track (mixer.trackNumber())"
+    },
+    "mixer_move_selected": {
+      "kind": "function",
+      "offset": "0x5728f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "MoveSelected(direction -1/+1, 1, 1)"
+    },
+    "engine_lock_enter": {
+      "kind": "field",
+      "offset": "0xc8",
+      "note": "FL lock object VMT slot: Enter (the platform's own name: ARA keeps ara_lock_enter)"
+    },
+    "engine_lock_leave": {
+      "kind": "field",
+      "offset": "0xd0",
+      "note": "FL lock object VMT slot: Leave (the platform's own name: ARA keeps ara_lock_leave)"
+    },
+    "channel_color": {
+      "kind": "field",
+      "offset": "0x58",
+      "note": "channel: u32 colour, FL's native 0x00BBGGRR (equals the script's channel_info colour) (the platform's own name: ARA keeps ara_channel_color)"
+    },
+    "holder_intf": {
+      "kind": "field",
+      "offset": "0x48",
+      "note": "plug-in holder: its interface; method +0x20 returns the FL plug-in instance (0x6ed4e0, 0x6eb1a0) (the platform's own name: ARA keeps ara_holder_intf)"
+    },
+    "slot_holder": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "TPluginRack (mixer slot): the plug-in holder (TFruityPlugGuard) (the platform's own name: ARA keeps ara_slot_holder)"
+    },
+    "intf_get_plug": {
+      "kind": "field",
+      "offset": "0x20",
+      "note": "plug-in holder interface: method slot returning the TFruityPlug (the platform's own name: ARA keeps ara_intf_get_plug)"
+    },
+    "plugin_db_preset_path": {
+      "kind": "function",
+      "offset": "0x933000",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(var path: UnicodeString, name: UnicodeString, 1): the plugin database file of a plug-in by name (ilmcp.addEffect's lookup) (the platform's own name: ARA keeps ara_plugin_db_preset_path)"
+    },
+    "undo_save_insert_effect": {
+      "kind": "function",
+      "offset": "0x5380f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(undoMgr, name: UnicodeString, mixer track, slot): FL's 'insert effect plugin' entry, saved before the slot changes (the platform's own name: ARA keeps ara_undo_save_insert_effect)"
+    },
+    "rack_load_preset": {
+      "kind": "field",
+      "offset": "0x1b8",
+      "note": "TPluginRack VMT slot (0x409730 -> TExPlugin 0x3fd3a0): (rack, kind, file: UnicodeString, 0, 1, 1) loads a plug-in into the slot; every insert, replace, delete and FL's undo of them (the platform's own name: ARA keeps ara_rack_load_preset)"
+    },
+    "mixer_insert_at": {
+      "kind": "function",
+      "offset": "0x572d50",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Insert(at, n, flags): n fresh strips rotated to `at` (1-based) through 0x572480; FL's insert inside the inserts (0x576810 calls it)"
+    },
+    "mixer_delete_list": {
+      "kind": "function",
+      "offset": "0x573210",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Delete(int32 *strips, high, flags): bit 1 delete, bit 0 trim unused, bit 4 with FL's compound entry; the strips rotated past the end"
+    },
+    "mixer_insert_after": {
+      "kind": "function",
+      "offset": "0x576810",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "InsertAfter(fxForm, track, 1, 1); saves undo 'increase nr of mixer tracks' (bit 45)"
+    },
+    "mixer_delete_selected_prompt": {
+      "kind": "function",
+      "offset": "0x5742e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "deletes selected tracks after a Yes/No prompt (0x347960 returns 6 for Yes)"
+    },
+    "patterns": {
+      "kind": "global_data",
+      "offset": "0x21c42e0",
+      "note": "pattern records, index = pattern number, stride 0xd0"
+    },
+    "pattern_stride": {
+      "kind": "field",
+      "offset": "0xd0",
+      "note": "size of a pattern record"
+    },
+    "pattern_notes": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "pattern record: pointer to its note list"
+    },
+    "list_data": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "FL list: pointer to items"
+    },
+    "list_item_size": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "FL list: u32 item size"
+    },
+    "list_count": {
+      "kind": "field",
+      "offset": "0x14",
+      "note": "FL list: u32 item count"
+    },
+    "arr_clips": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "arrangement: pointer to its clip list"
+    },
+    "clip_source": {
+      "kind": "field",
+      "offset": "0x6",
+      "note": "clip: u16 source (< 0x5000 channel, else 0x5000 + pattern)"
+    },
+    "clip_track_reversed": {
+      "kind": "field",
+      "offset": "0xc",
+      "note": "clip: u16 500 - track"
+    },
+    "note_channel": {
+      "kind": "field",
+      "offset": "0x6",
+      "note": "note (24 bytes): u16 Channel rack channel"
+    },
+    "track_record_base": {
+      "kind": "field",
+      "offset": "0x28",
+      "note": "arrangement: track i record at arr + 0x28 + i*0x120"
+    },
+    "track_enabled": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "Playlist track record: u8 1 = enabled, 0 = muted (FL's track mute switch; what playlist.muteTrack toggles)"
+    },
+    "track_name": {
+      "kind": "field",
+      "offset": "0x0",
+      "note": "track record: UnicodeString name"
+    },
+    "track_link_b8": {
+      "kind": "field",
+      "offset": "0xb8",
+      "note": "track record: linked mixer track (audio mode) / link (instrument mode)"
+    },
+    "track_link_bc": {
+      "kind": "field",
+      "offset": "0xbc",
+      "note": "track record: linked channel (instrument mode)"
+    },
+    "track_color": {
+      "kind": "field",
+      "offset": "0x30",
+      "note": "arrangement-relative: u32 color (BGR) at arr + 0x30 + i*0x120"
+    },
+    "track_grouped": {
+      "kind": "field",
+      "offset": "0x42",
+      "note": "arrangement-relative: u8 'grouped with above' at arr + 0x42 + i*0x120"
+    },
+    "undo_shortcut_step": {
+      "kind": "function",
+      "offset": "0x9a2740",
+      "signature": "fd7bbfa9fd030091f34fbfa921000053",
+      "note": "what Cmd+Z queues: (param, flags): param < 0 \u2192 0x536d00 toggle (level 0 \u2192 undo, \u22651 \u2192 redo); param \u2265 0 \u2192 GotoLevel(param); runs only when flags & 1"
+    },
+    "undo_new_entry": {
+      "kind": "function",
+      "offset": "0x5363f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "NewEntry(undoMgr) -> entry: the only place a history entry is made (callers: SaveUndo 0x537330, history reset 0x535c70, merging save 0x538700); drops the redo tail, level 0 = the new entry; with undoMgr+8 set it makes a detached sub-entry of FL's compound entry instead"
+    },
+    "undo_capacity": {
+      "kind": "function",
+      "offset": "0x536660",
+      "signature": "fd7bbfa9fd030091000c40f91f0000f1",
+      "note": "Capacity(undoMgr): length of the history ring (default 100; SetCapacity is 0x5390d0)"
+    },
+    "recording_count": {
+      "kind": "global_int",
+      "offset": "0x249c990",
+      "note": "non-zero while recording; GotoLevel then only shows 'Cannot undo while recording.' (a modal message box)"
+    },
+    "undo_compound": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "undoMgr: FL's open compound entry (begin 0x535a40, end 0x536020), NULL when none"
+    },
+    "undo_level": {
+      "kind": "field",
+      "offset": "0x24",
+      "note": "undoMgr: current level (0 = newest entry, n = n entries undone)"
+    },
+    "undo_count": {
+      "kind": "field",
+      "offset": "0x28",
+      "note": "undoMgr: number of entries in the ring"
+    },
+    "undo_entry_name": {
+      "kind": "field",
+      "offset": "0x30",
+      "note": "history entry: UnicodeString name"
+    },
+    "mixer_track_count": {
+      "kind": "global_int",
+      "offset": "0x1f14300",
+      "note": "mixer.trackCount(): Master + inserts + 'Current'; last insert = count - 2"
+    },
+    "mixer_track_name": {
+      "kind": "field",
+      "offset": "0x18",
+      "note": "mixer track record: UnicodeString custom name (NULL = FL's default 'Insert N')"
+    },
+    "mixer_track_has_color": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "mixer track record: u8, 1 = custom color at +0xc"
+    },
+    "mixer_track_color": {
+      "kind": "field",
+      "offset": "0xc",
+      "note": "mixer track record: u32 custom color, BGR (FL ORs 0xff000000 in when the API sets it)"
+    },
+    "mixer_set_name": {
+      "kind": "function",
+      "offset": "0x4086b0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "SetName(index, name: UnicodeString, refresh 1): what the script's mixer.setTrackName runs (callback 0x9118c0); no history entry"
+    },
+    "mixer_set_color": {
+      "kind": "function",
+      "offset": "0x88ec40",
+      "signature": "fd7bbfa9fd030091e20300aa43204039",
+      "note": "SetColor(record, BGR | 0xff000000; 0x716c63 = FL's default color): what mixer.setTrackColor runs (callback 0x911c70)"
+    },
+    "mixer_ui_bracket": {
+      "kind": "function",
+      "offset": "0x57ee50",
+      "signature": "fd7bbfa9fd030091e103002a80dc00d0",
+      "note": "UI update bracket (1 opens, 0 closes), as MoveSelected 0x5728f0 runs its permutation inside it"
+    },
+    "mixer_permute": {
+      "kind": "function",
+      "offset": "0x572480",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Permute(int map[502], saveUndo): new[t] = old[map[t]]; engine lock, records, sends, slots, audio-track links (mode 1), voices, channel targets"
+    },
+    "playlist_caches": {
+      "kind": "function",
+      "offset": "0x21f080",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "Caches(arr): the instrument and audio track rows (arr+0x233f8, +0x23400) and the strips' link marks (0x575990)"
+    },
+    "mixer_strip_refresh": {
+      "kind": "function",
+      "offset": "0x565f50",
+      "signature": "fd7bbfa9fd030091f34fbfa9ff8300d1",
+      "note": "TFXForm strip refresh(form, track): its button object (record +0x1558)"
+    },
+    "mixer_after_move": {
+      "kind": "function",
+      "offset": "0x35c220",
+      "signature": "fd7bbfa9fd030091f353bfa920f300d0",
+      "note": "what MoveSelected 0x5728f0 calls after its permutation (FL's views follow)"
+    },
+    "mixer_after_move2": {
+      "kind": "function",
+      "offset": "0x69ad90",
+      "signature": "fd7bbfa9fd030091e0da00b000803a91",
+      "note": "what MoveSelected 0x5728f0 calls last before closing its UI bracket"
+    },
+    "playlist_swap": {
+      "kind": "function",
+      "offset": "0x21f550",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "Swap(arr, a, b): two track records swapped whole, the clips' and events' track numbers with them (walker 0x4187d0), header objects, caches"
+    },
+    "mixer_strip_repaint": {
+      "kind": "function",
+      "offset": "0x88ee90",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Repaint(record, 0): a mixer strip painted again"
+    },
+    "mixer_set_count": {
+      "kind": "function",
+      "offset": "0x554f90",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "SetCount(count): FL's insert count setter (Master + inserts + Current); new strips get FL's defaults, no entry"
+    },
+    "mixer_changed": {
+      "kind": "function",
+      "offset": "0x84cd70",
+      "signature": "fd7bbfa9fd030091e30301aae103002a",
+      "note": "Changed(what, 0): FL's refresh notice; mixer.setTrackColor sends (0x18, 0) after SetColor"
+    },
+    "ui_message_box": {
+      "kind": "function",
+      "offset": "0x347960",
+      "signature": "fd7bbfa9fd030091e30302aa62008052",
+      "note": "MessageBox(text: UnicodeString 'Title|Text', flags, callback) -> button (6 = Yes); FL's modal message box"
+    },
+    "channels_object": {
+      "kind": "global_pointer",
+      "offset": "0x21fbac8",
+      "note": "Channel rack channel list by global index: +0x8 items, +0x10 count"
+    },
+    "channels_count": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "channel list: s32 count"
+    },
+    "channel_at": {
+      "kind": "function",
+      "offset": "0x8269c0",
+      "signature": "fd7bbfa9fd030091021080b9420400d1",
+      "note": "ChannelAt(list, index) -> channel or NULL (bounds-checked)"
+    },
+    "channel_target_mixer": {
+      "kind": "field",
+      "offset": "0x248",
+      "note": "channel: s32 target mixer track (channels.getTargetFxTrack, 0x90eb40)"
+    },
+    "channel_rec_base": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "channel: s32 base of its REC event ids; + 8 = its target mixer track (channels.setTargetFxTrack, 0x90ec10)"
+    },
+    "channel_type": {
+      "kind": "field",
+      "offset": "0x150",
+      "note": "channel: s32 type, midi.CT_* (channels.getChannelType, 0x90d450)"
+    },
+    "channel_has_track": {
+      "kind": "function",
+      "offset": "0x837c90",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "HasTrack(channel): an instrument track of some arrangement plays it; FL's event for its target then moves its mixer track there step by step, one 'move mixer track(s)' entry each (0x40ba08)"
+    },
+    "engine_lock": {
+      "kind": "global_pointer",
+      "offset": "0x21fb908",
+      "note": "FL's lock object held around a channel target write (0x40bb14; VMT +0xc8 Enter, +0xd0 Leave as ara_lock_enter/leave)"
+    },
+    "channel_ui": {
+      "kind": "global_pointer",
+      "offset": "0x1e5f070",
+      "note": "after a channel target write FL calls (*it + 0x60)'s VMT +0xd0 with (-1, 1): its refresh (0x40bb3c)"
+    },
+    "channel_is_controlled": {
+      "kind": "function",
+      "offset": "0x836190",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "IsControlled(channel): channel automated/controlled; audio mode then refuses its mixer track with the modal 'Invalid mixer track'"
+    },
+    "form_unlink_menu_item": {
+      "kind": "field",
+      "offset": "0x2b40",
+      "note": "TFruityLoopsMainForm.EEPLTrackUnlinkMenu (Ungroup, Tag != 0 -> EEPLTrackLinkMenuClick ungroups the selection)"
+    },
+    "form_del_menu_item": {
+      "kind": "field",
+      "offset": "0x1758",
+      "note": "TFruityLoopsMainForm.EEPLTrackDelMenu"
+    },
+    "form_audio_menu_item": {
+      "kind": "field",
+      "offset": "0x27d8",
+      "note": "TFruityLoopsMainForm: Track mode > Audio track submenu (one item per mixer track, Tag = mixer index)"
+    },
+    "playlist_audio_menu_fill": {
+      "kind": "function",
+      "offset": "0x3d3920",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "FillAudioMenu(item, onClickCode, onClickData): rebuilds the Audio track submenu; PLTrackMenuPopup calls it with (form+0x27d8, 0x3bcad0, main form)"
+    },
+    "playlist_mode_audio_click": {
+      "kind": "function",
+      "offset": "0x3bcad0",
+      "signature": "fd7bbfa9fd030091f353bfa9f30301aa",
+      "note": "OnClick of an Audio track submenu item (data = main form, sender = the item): FL's own edition check 0x3bcb50 first, then audio mode for the selected tracks"
+    },
+    "playlist_mode_instrument": {
+      "kind": "function",
+      "offset": "0x221ee0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "UseChannelAsInstrumentTrack(arr, track, channel, refresh 1, flags 1): flag bit 0 skips 'Reroute channel?'; makes its own entry"
+    },
+    "playlist_insert_track": {
+      "kind": "function",
+      "offset": "0x2213e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "InsertTrack(arr, track, flags) -> 0 inserted, 1 no room: FL's only track insert (Insert one 0x3cfdd0, Split by channel 0x5fd650, 19 callers); an empty track at `track`, the others down"
+    },
+    "playlist_delete_track": {
+      "kind": "function",
+      "offset": "0x21ff20",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "DeleteTrack(arr, track, 1, 2): EEPLTrackDelMenuClick's inner step for a free or audio track, no prompt, no history entry"
+    },
+    "playlist_delete_areas": {
+      "kind": "global_data",
+      "offset": "0x139ed58",
+      "note": "u64 areas FL saves for 'delete playlist track(s)' (0x8000004)"
+    },
+    "playlist_form": {
+      "kind": "global_pointer",
+      "offset": "0x21110f8",
+      "note": "Playlist form (TEventEditForm)"
+    },
+    "playlist_refresh": {
+      "kind": "function",
+      "offset": "0x27b260",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "Refresh(playlist form): first of the two refreshes after FL's track delete"
+    },
+    "playlist_update": {
+      "kind": "function",
+      "offset": "0x2f3c60",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "Update(playlist form): second refresh after FL's track delete"
+    },
+    "arrangement_count": {
+      "kind": "function",
+      "offset": "0x231d50",
+      "signature": "fd7bbfa9fd030091e01b01d000602691",
+      "note": "number of arrangements"
+    },
+    "arrangement_at": {
+      "kind": "function",
+      "offset": "0x231d20",
+      "signature": "fd7bbfa9fd030091e11b01d021602691",
+      "note": "ArrangementAt(index) -> arr"
+    },
+    "clip_position": {
+      "kind": "field",
+      "offset": "0x0",
+      "note": "clip: u32 start position (ticks)"
+    },
+    "clip_length": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "clip: u32 length (ticks)"
+    },
+    "control_handle": {
+      "kind": "field",
+      "offset": "0xd8",
+      "note": "TWinControl handle: MacVcl's MVControl wrapper (ObjC); its fCustomControl ivar is the control's NSView (the Playlist's and the main form's included)"
+    },
+    "plugin_picker_toggle": {
+      "kind": "function",
+      "offset": "0x6a0a10",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "OpenPluginPicker(0, mode, target): shows FL's plugin picker (closes it when open); TFXForm.AddFxButtonMouseDown calls it with mode 1 and the target id of the slot it put in mixer_current_slot"
+    },
+    "mixer_current_slot": {
+      "kind": "global_pointer",
+      "offset": "0x249c880",
+      "note": "the effect slot object FL's slot actions work on (AddFxButtonMouseDown sets it before opening the picker)"
+    },
+    "mixer_track_slots": {
+      "kind": "field",
+      "offset": "0x1348",
+      "note": "mixer track record: effect slot object pointers, one per slot (0x21fcef0 - 0x21fbba8)"
+    },
+    "fx_slot_target": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "effect slot object: s32 target id the plugin picker inserts into"
+    },
+    "form_active_control": {
+      "kind": "field",
+      "offset": "0x658",
+      "note": "form: the VCL control with the keyboard (FL's own text fields while editing; on the main form for its docked windows too)"
+    },
+    "pattern_split_by_channel": {
+      "kind": "function",
+      "offset": "0x5fc550",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "SplitByChannel(pattern, 1, options) -> 0 done, 1 nothing to split, 2 out of patterns: EEPatChanSplitMenuClick's inner step after its question, inside FL's compound entry \"Split pattern\"; options bit 0 = an instrument track per lane (0x221ee0), bit 1 = new tracks grouped"
+    },
+    "control_left": {
+      "kind": "field",
+      "offset": "0x108",
+      "note": "TControl: Left in its parent's client pixels (ClientOrigin 0x7ac50 adds it to the parent's)"
+    },
+    "control_top": {
+      "kind": "field",
+      "offset": "0x2b8",
+      "note": "TControl: Top in its parent's client pixels"
+    },
+    "control_width": {
+      "kind": "field",
+      "offset": "0x2cc",
+      "note": "TControl: Width (FL pixels)"
+    },
+    "control_height": {
+      "kind": "field",
+      "offset": "0xe0",
+      "note": "TControl: Height (FL pixels)"
+    },
+    "control_parent": {
+      "kind": "field",
+      "offset": "0x290",
+      "note": "TControl: parent control, NULL at the top"
+    },
+    "form_event_panel": {
+      "kind": "field",
+      "offset": "0xf50",
+      "note": "TEventEditForm: its grid, a TEventPanel_AU (Playlist: the clip area)"
+    },
+    "form_tracks_panel": {
+      "kind": "field",
+      "offset": "0xa28",
+      "note": "TEventEditForm.AUTracksPanel (published): the track header column, a TQuickPaintBox"
+    },
+    "form_mode": {
+      "kind": "field",
+      "offset": "0xd24",
+      "note": "TEventEditForm: s32 mode: 2 Playlist, 1 Piano roll, 0 event editor, -1 once FL closed it (0x296d90)"
+    },
+    "form_px_per_tick": {
+      "kind": "field",
+      "offset": "0xd18",
+      "note": "TEventEditForm: double pixels per tick; x = round(tick * it) - scroll (TimePanelPaint 0x29c6b0)"
+    },
+    "form_scroll_x": {
+      "kind": "field",
+      "offset": "0xd20",
+      "note": "TEventEditForm: s32 horizontal scroll in pixels"
+    },
+    "form_song_end": {
+      "kind": "field",
+      "offset": "0xd28",
+      "note": "TEventEditForm: s32 the song's end in ticks"
+    },
+    "form_header_strip": {
+      "kind": "field",
+      "offset": "0x1068",
+      "note": "TEventEditForm: s32 width of the selection strip at the header column's right edge (pixels)"
+    },
+    "panel_scroll_y": {
+      "kind": "field",
+      "offset": "0x4ac",
+      "note": "TEventPanel: s32 vertical scroll; a track's row is at its top minus this, in the header column and the grid"
+    },
+    "track_top": {
+      "kind": "field",
+      "offset": "0x90",
+      "note": "track record: s32 top in content pixels (FL's own layout, AUTracksPanelPaint)"
+    },
+    "track_height": {
+      "kind": "field",
+      "offset": "0x94",
+      "note": "track record: s32 height in pixels, 0 = not shown"
+    },
+    "track_expanded": {
+      "kind": "field",
+      "offset": "0xc0",
+      "note": "track record: u8 a group parent's children shown (FL's Collapse 0x3c43b0 clears it, then playlist_update)"
+    },
+    "track_collapse_zero_a": {
+      "kind": "field",
+      "offset": "0x38",
+      "note": "track record: u32 FL zeroes on collapse/expand when Hide collapsed tracks is on"
+    },
+    "track_collapse_zero_b": {
+      "kind": "field",
+      "offset": "0x3c",
+      "note": "track record: u32, as track_collapse_zero_a"
+    },
+    "playlist_hide_collapsed": {
+      "kind": "global_byte",
+      "offset": "0x1dee413",
+      "note": "FL's option Hide collapsed tracks (toggled by 0x309500)"
+    },
+    "ppq": {
+      "kind": "global_int",
+      "offset": "0x1e61640",
+      "note": "ticks per quarter note"
+    },
+    "form_time_panel": {
+      "kind": "field",
+      "offset": "0x978",
+      "note": "TEventEditForm.TimePanel (published): the time ruler, a TQuickPaintBox"
+    },
+    "process_rec_event": {
+      "kind": "function",
+      "offset": "0x40a1f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "ProcessRECEvent(event, value, flags) -> raw value: what general.processRECEvent runs and FL's own controls call; flags as FL's midi.py (REC_*); with store or init (0x240), FL's option Undo knob tweaks on and no 0x8000 it makes or extends FL's knob tweak entry (0x5381b0)"
+    },
+    "event_range": {
+      "kind": "function",
+      "offset": "0x4149c0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "EventRange(event, &min, &max) -> kind: an event's raw range, cached per event; kind bit 1 = the raw value is a float (0...0x100000)"
+    },
+    "undo_knob_tweaks_option": {
+      "kind": "global_byte",
+      "offset": "0x1df241a",
+      "note": "FL's option Undo knob tweaks (ProcessRECEvent makes knob tweak entries only while it is on)"
+    },
+    "mixer_display_name": {
+      "kind": "function",
+      "offset": "0x408210",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "Name(var result: UnicodeString, track, defaultOnly): every mixer track name FL shows or hands on: the custom name (record +0x18), else by kind (+0x10) \"Master\", \"Insert %d\" (FL's translated text) or \"Current\"; defaultOnly ignores the custom name. Hooked for Sync's names: only the mixer_name_site_* calls get the Playlist's name"
+    },
+    "playlist_display_name": {
+      "kind": "function",
+      "offset": "0x220d50",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "Name(arr, track, var result: UnicodeString) -> has a custom name: what the Playlist shows for a track (its name, else 'Track ' + N); AUTracksPanelPaint and playlist.getTrackName call it with playlist_current_arrangement()"
+    },
+    "playlist_set_name_color": {
+      "kind": "function",
+      "offset": "0x220e70",
+      "signature": "fd7bbfa9fd030091f353bfa9ff8303d1",
+      "note": "SetNameColor(arr, track, name: UnicodeString, color BGR | 0xff000000): what playlist.setTrackName/setTrackColor run (0x907730, 0x907ad0); no history entry; hands name and color on to an audio track's mixer track, repaints the headers"
+    },
+    "playlist_default_color": {
+      "kind": "global_int",
+      "offset": "0x249d31c",
+      "note": "u32 FL's default Playlist track color (BGR); SetColor 0x220c60 clears the track's custom-color byte (rec +0x4c) when the color equals it"
+    },
+    "playlist_select": {
+      "kind": "function",
+      "offset": "0x223900",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "Select(arr, track, mode): 0 add, 1 a click (only it, then 0x21ea50: an instrument or audio track's channel and mixer track follow), 2 toggle, 3 remove, 4 all, 6 none; repaints the header column"
+    },
+    "theme_highlight": {
+      "kind": "global_int",
+      "offset": "0x1f1617c",
+      "note": "u32 FL's theme color Highlight (0x00BBGGRR, 0xFF in the top byte as in .flstheme files), loaded at 0xb5d06c with the others: Selected 0x1f16178, Mute 0x1f16180, Option 0x1f16184, the six meter colors from 0x1f161b0"
+    },
+    "theme_selected": {
+      "kind": "global_int",
+      "offset": "0x1f16178",
+      "note": "u32 FL's theme color Selected (see theme_highlight)"
+    },
+    "theme_color": {
+      "kind": "function",
+      "offset": "0xb2e580",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "ThemeColor(u32 bgr, i32 flags) -> u32 bgr: FL's own theming of a base color (flags 8 hue, 2 saturation, 4 lightness, 1 contrast; 0xF all); pure, reads theme_hsl and theme_off"
+    },
+    "theme_contrast": {
+      "kind": "function",
+      "offset": "0x6de410",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Contrast(u32 bgr, i32 amount) -> u32 bgr: the contrast step alone (ThemeColor passes 2 x Contrast when it is negative)"
+    },
+    "theme_hsl": {
+      "kind": "global_data",
+      "offset": "0x249d550",
+      "note": "i32 x 4: the theme's Hue, Saturation, Contrast, Lightness, as in .flstheme files"
+    },
+    "theme_text": {
+      "kind": "global_int",
+      "offset": "0x1f16190",
+      "note": "u32 the theme's TextColor, 0x00RRGGBB (like Selected); #C9CFD3 on Dark and the default look"
+    },
+    "theme_off": {
+      "kind": "global_byte",
+      "offset": "0x1f16ed0",
+      "note": "u8 non-zero: theming off, ThemeColor returns its input"
+    },
+    "theme_mute": {
+      "kind": "global_int",
+      "offset": "0x1f16180",
+      "note": "u32 FL's theme color Mute: its switch LEDs (see theme_highlight)"
+    },
+    "theme_option": {
+      "kind": "global_int",
+      "offset": "0x1f16184",
+      "note": "u32 FL's theme color Option (see theme_highlight)"
+    },
+    "theme_meters": {
+      "kind": "global_data",
+      "offset": "0x1f161b0",
+      "note": "u32[6] FL's theme colors Meter0-Meter5, low to high (see theme_highlight)"
+    },
+    "mixer_set_current": {
+      "kind": "function",
+      "offset": "0x566840",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "SetCurrent(fxForm, track, flags): mixer_current_track := track; unless bit 2 (or bit 3 with it selected) only it selected; bit 0 scrolls to it; repaints, caption, send buttons. A Playlist click on a linked track runs it with 1, mixer.setActiveTrack with 0x11"
+    },
+    "mixer_select": {
+      "kind": "function",
+      "offset": "0x5658e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "Select(fxForm, track, selected): what mixer.selectTrack runs (0x914d40); the current track stays"
+    },
+    "undo_save_mixer": {
+      "kind": "function",
+      "offset": "0x537f40",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4303d1",
+      "note": "SaveUndo(undoMgr, name, flag) with the mixer's snapshot (area 0x19 through 0x53c640): FL's mixer dialogs' entries, e.g. 'name/color/icon mixer track(s)' (0x408df4); dev only"
+    },
+    "fpc_unicodestr_release": {
+      "kind": "function",
+      "offset": "0x10620",
+      "signature": "fd7bbfa9fd030091f34fbfa9010040f9",
+      "note": "FPC's UnicodeString decr_ref(var s): frees s at refcount 0 (never a constant, refcount -1), sets it to nil"
+    },
+    "mixer_track_kind": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "mixer track record: s32 kind, 0 Master, 1 insert, 2 'Current' (mixer_display_name's default name)"
+    },
+    "mixer_name_site_strip": {
+      "kind": "call_site",
+      "offset": "0x890f84",
+      "signature": "a3dced97",
+      "note": "bl mixer_display_name in TMixerTrackBtn's paint (VMT 0x17a7b98 slot 0x460, 0x88f860): the strip's name label, drawn dimmer when the stored name is empty"
+    },
+    "mixer_name_site_strip_hint": {
+      "kind": "call_site",
+      "offset": "0x893f18",
+      "signature": "bed0ed97",
+      "note": "bl mixer_display_name in TMixerTrackBtn's mouse move (slot 0x368, 0x893980): the strip's hint in FL's hint bar"
+    },
+    "mixer_name_site_caption": {
+      "kind": "call_site",
+      "offset": "0x566b68",
+      "signature": "aa85fa97",
+      "note": "bl mixer_display_name in the mixer's current-track change (0x566840): its caption \"Mixer - %s\""
+    },
+    "mixer_name_site_send_from": {
+      "kind": "call_site",
+      "offset": "0x5630b8",
+      "signature": "5694fa97",
+      "note": "bl mixer_display_name in the send buttons' refresh (0x562e20): the current track in their hints (\"Enable send from %s to %s\")"
+    },
+    "mixer_name_site_send_to": {
+      "kind": "call_site",
+      "offset": "0x563160",
+      "signature": "2c94fa97",
+      "note": "bl mixer_display_name in the send buttons' refresh (0x562e20): each send's track in its hints (\"To %s\")"
+    },
+    "mixer_name_site_width": {
+      "kind": "call_site",
+      "offset": "0x55f6f4",
+      "signature": "c7a2fa97",
+      "note": "bl mixer_display_name in the mixer layout's name width (0x55f5f0): measures the visible tracks' names in the strips' font"
+    },
+    "mixer_name_site_menu": {
+      "kind": "call_site",
+      "offset": "0x56b64c",
+      "signature": "f172fa97",
+      "note": "bl mixer_display_name in TFXForm.EffectsMenuPopup (0x56b090): the mixer track menu's header \"Mixer track (%s)\""
+    },
+    "scrollbar_set_position": {
+      "kind": "function",
+      "offset": "0x6f4bf0",
+      "signature": "fd7bbfa9fd030091018843fd25ffff97",
+      "note": "SetPosition(position double, scrollbar, 1, 1): FL's own scroll of a panel through its scrollbar (0x2b11c0 scrolls the Playlist to a clip this way)"
+    },
+    "scrollbar_position": {
+      "kind": "function",
+      "offset": "0xd7aed0",
+      "signature": "fd7bbfa9fd0300916ae7e5970040671e",
+      "note": "Position(scrollbar) -> int"
+    },
+    "panel_vscrollbar": {
+      "kind": "field",
+      "offset": "0x4c0",
+      "note": "TEventPanel: its vertical scrollbar, a TNumBar (0x2e2ea0 sets its range; the pattern picker's, TEventPanel_Picker, picker_update_range)"
+    },
+    "project_changed": {
+      "kind": "function",
+      "offset": "0x39b920",
+      "signature": "fd7bbfa9fd030091a1eb00d021901191",
+      "note": "(flag): FL's project changed flag (0x2111464) with FL's notice 7 when it changes; FL's clip editor runs it with 1 after each edit; with 0 FL quits without asking"
+    },
+    "track_icon": {
+      "kind": "field",
+      "offset": "0xc",
+      "note": "track record: the icon FL draws on the header's lower line left of its buttons (0 = none; 75 the audio clip's, 12 a group's instrument)"
+    },
+    "track_button_rect": {
+      "kind": "field",
+      "offset": "0x60",
+      "note": "track record: a hit rectangle on the header's lower line (left, top, right, bottom as int32, column pixels): on a group's parent its triangle, left of the mute switch; on other tracks at the mute switch's x. Cached by AUTracksPanelPaint"
+    },
+    "track_header_rect": {
+      "kind": "field",
+      "offset": "0x50",
+      "note": "track record: the header's rectangle (left, top, right, bottom as int32, the header column's pixels), cached by AUTracksPanelPaint in the same paint as track_mute_rect"
+    },
+    "track_mute_rect": {
+      "kind": "field",
+      "offset": "0x70",
+      "note": "track record: the hit rectangle of the header's mute switch (left, top, right, bottom as int32, the header column's pixels; left 0x7fffffff when FL didn't draw it), cached by AUTracksPanelPaint"
+    },
+    "mixer_track_dock": {
+      "kind": "field",
+      "offset": "0x39",
+      "note": "mixer track record: u8 dock side, the Tag of the Dock to item FL's handler wrote (TFXForm.DockToLMenuClick 0x566510 stores it after 0x88ef30)"
+    },
+    "fx_dock_left_item": {
+      "kind": "field",
+      "offset": "0xba0",
+      "note": "TFXForm.DockToLMenu (published field): Dock to > Left; OnClick DockToLMenuClick, Tag = the side"
+    },
+    "fx_dock_middle_item": {
+      "kind": "field",
+      "offset": "0xba8",
+      "note": "TFXForm.DockToMMenu (published field): Dock to > Middle (FL's default)"
+    },
+    "fx_dock_right_item": {
+      "kind": "field",
+      "offset": "0xbb0",
+      "note": "TFXForm.DockToRMenu (published field): Dock to > Right"
+    },
+    "mixer_track_slot_count": {
+      "kind": "field",
+      "offset": "0x1568",
+      "note": "mixer track record: s32 effect slots shown, 10 by default, 1 to 25 (FL's \"+\" under its slot list adds one: 0x5774e0(track, count))"
+    },
+    "fx_add_slot_button": {
+      "kind": "field",
+      "offset": "0xf90",
+      "note": "TFXForm.AddFxButton (published field): the \"+\" under the mixer's slot list; OnMouseDown AddFxButtonMouseDown, which points its Tag at the next slot and its PopupMenu at the main form's PluginMenu; its Parent is PluginsPanel"
+    },
+    "fx_input_latency_button": {
+      "kind": "field",
+      "offset": "0xd98",
+      "note": "TFXForm.InputLatencyBtn (published field): the clock at the top of the mixer's slot list; Tag = the current mixer track; DelayMenuPopup tells the input latency menu by this PopupComponent"
+    },
+    "fx_delay_menu": {
+      "kind": "field",
+      "offset": "0xa70",
+      "note": "TFXForm.DelayMenu (published field): FL's latency menu; OnPopup DelayMenuPopup reads the track from PopupComponent's Tag"
+    },
+    "main_plugin_menu": {
+      "kind": "field",
+      "offset": "0x1040",
+      "note": "TFruityLoopsMainForm.PluginMenu (published field): FL's slot menu; OnPopup PluginMenuPopup takes the slot object from PopupComponent's Tag (+0x28) and shows Insert/Delete slot when PopupComponent's Parent is TFXForm.PluginsPanel"
+    },
+    "popup_component": {
+      "kind": "field",
+      "offset": "0xc8",
+      "note": "TPopupMenu.PopupComponent: what a button sets before its popup (0x628c90 writes menu+0xc8 = the button)"
+    },
+    "popup_vmt_popup": {
+      "kind": "field",
+      "offset": "0x1e0",
+      "note": "VMT slot of TPopupMenu.Popup(x, y) (screen coordinates, as 0x628c90 calls it); modal: returns once the menu is closed"
+    },
+    "control_popup_menu": {
+      "kind": "field",
+      "offset": "0x2a0",
+      "note": "TControl.PopupMenu of FL's buttons: AddFxButtonMouseDown points the slot list's + at the main form's PluginMenu on a plain click and clears it otherwise; the button's MouseDown (0x6292a0) then pops it"
+    },
+    "playlist_layout": {
+      "kind": "function",
+      "offset": "0x293f40",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "layout(form) of FL's event-editor forms, the Playlist's among them (FormResize runs it twice): in the Playlist (form +0xd24 == 2) it places the pattern picker (form +0xf58) and its scrollbar, then calls picker_update_range"
+    },
+    "picker_update_range": {
+      "kind": "function",
+      "offset": "0x2f03b0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "UpdateRange(picker): the picker's scrollbar max = rows x row pitch + margin - the picker's height (+0xe0, FL pixels), steps 3 and 6 rows; also run on pattern changes (0x2ee890, 0x2efeb0) and row zoom (PickerPanelVZoomSelectChange)"
+    },
+    "playlist_picker": {
+      "kind": "field",
+      "offset": "0xf58",
+      "note": "TEventEditForm: the Playlist's pattern picker, a TEventPanel_Picker without a view of its own (+0x2b8 top, +0xe0 height, FL pixels; its TNumBar at panel_vscrollbar, the '+' TQuickBtn under it at +0x768)"
+    },
+    "control_set_bounds": {
+      "kind": "field",
+      "offset": "0x440",
+      "note": "VMT slot of TControl.SetBounds(x, y, w, h), FL pixels"
+    },
+    "set_cursor_pos": {
+      "kind": "global_pointer",
+      "offset": "0x249d7b8",
+      "note": "MacVcl's MVScreenSetCursorPos(double x, double y), called through 0x11c730: AddFxButtonMouseDown's Shift path moves the mouse onto the + it pushed down"
+    },
+    "mixer_route_set": {
+      "kind": "function",
+      "offset": "0x571700",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "SetRoute(fxForm, src, dst, flags, saveUndo) -> new state or -1: flags bit 0 on, < 0 toggles, bit 1 skips the refresh; saveUndo makes FL's routing entry (0x537de0); asks 'Disable routing?' when a plugin uses the route. mixer.setRouteTo's callback 0x915500 passes (on, 1)"
+    },
+    "mixer_routing_changed": {
+      "kind": "function",
+      "offset": "0x5709d0",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "RoutingChanged(fxForm): mixer.afterRoutingChanged (callback 0x915be0): routing rebuilt, send buttons, changed flag"
+    },
+    "slot_valid": {
+      "kind": "function",
+      "offset": "0x6eaf80",
+      "signature": "fd7bbfa9fd030091004440b91f000071",
+      "note": "(effect slot object) -> u8: a plugin is loaded (plugins.isValid, mixer.isTrackPluginValid 0x9132d0)"
+    },
+    "slot_show_editor": {
+      "kind": "function",
+      "offset": "0x6ecca0",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "(effect slot object): shows its plugin's editor (mixer.focusEditor, callback 0x917d40)"
+    },
+    "channel_route_restricted": {
+      "kind": "function",
+      "offset": "0x837c90",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(channel) -> u8: channels.setTargetFxTrack (callback 0x90ec10) then writes with flags 0x83DD and never to Master"
+    },
+    "pattern_name": {
+      "kind": "function",
+      "offset": "0x5e4d50",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(pattern, var name: UnicodeString, 0): patterns.getPatternName (0x918f50)"
+    },
+    "event_name": {
+      "kind": "function",
+      "offset": "0x412920",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(var a, event, var name: UnicodeString, 0): mixer.getEventIDName (0x915ee0) returns the third argument"
+    },
+    "event_value_text": {
+      "kind": "function",
+      "offset": "0x4104f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(var text: UnicodeString, event, raw value): mixer.getEventIDValueString (0x916000)"
+    },
+    "mixer_volume_get": {
+      "kind": "function",
+      "offset": "0x414e30",
+      "signature": "fd7bbfa9fd03009176ffff97a07d00b0",
+      "note": "(event, 0x7fffffff, 1) -> value 0..2^30 (smoothing-aware): mixer.getTrackVolume (0x913520)"
+    },
+    "mixer_track_shown_color": {
+      "kind": "function",
+      "offset": "0x88ee40",
+      "signature": "fd7bbfa9fd030091012040393f000071",
+      "note": "(mixer track record) -> u32 color FL shows (BGR): mixer.getTrackColor (0x911b40)"
+    },
+    "hint_set": {
+      "kind": "function",
+      "offset": "0x3aeac0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(main form, text: UnicodeString, flag 0): ui.setHintMsg (callback 0x922640)"
+    },
+    "hint_text": {
+      "kind": "function",
+      "offset": "0x6e6120",
+      "signature": "fd7bbfa9fd030091ff4300d1e2030091",
+      "note": "(var out: UnicodeString, text): the hint bar's text without its codes (ui.getHintMsg 0x922580)"
+    },
+    "transport_global": {
+      "kind": "function",
+      "offset": "0x6992d0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(command, value, pmeFlags, flags, 0) -> int: transport.globalTransport; start = (10, 2, pme, 8, 0), stop = (11, 1, pme, 8, 0) (0x91c1b0, 0x91c2e0)"
+    },
+    "transport_pme_flags": {
+      "kind": "function",
+      "offset": "0x699260",
+      "signature": "fd7bbfa9fd030091f34fbfa920be00d0",
+      "note": "() -> u8: the PME flags the script API passes to transport_global"
+    },
+    "song_ms_to_ticks": {
+      "kind": "function",
+      "offset": "0x8cc750",
+      "signature": "fd7bbfa9fd030091a0ac00b000001991",
+      "note": "(double ms) -> double ticks (transport.setSongPos mode SONGLENGTH_MS, callback 0x91c8b0)"
+    },
+    "song_set_pos": {
+      "kind": "function",
+      "offset": "0x3a5f00",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(double ticks, flags 0): transport.setSongPos"
+    },
+    "playlist_group_selected": {
+      "kind": "function",
+      "offset": "0x224580",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(arr, group: Tag == 0, 1): EEPLTrackLinkMenuClick's group / ungroup of the selected tracks; the handler then sets the changed flag"
+    },
+    "playlist_move_selected": {
+      "kind": "function",
+      "offset": "0x226bd0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(arr, direction: Tag -1/+1, -1): EEPLTrackUpMenuClick's move of the selected tracks (merging save 0x538700)"
+    },
+    "mixer_dock_area_show": {
+      "kind": "function",
+      "offset": "0x566750",
+      "signature": "fd7bbfa9fd030091f34fbfa9ff4300d1",
+      "note": "nested in DockToLMenuClick (frame, dock area): shows a dock area of width 0; reads only the form at frame - 0x100"
+    },
+    "mixer_dock_allowed": {
+      "kind": "function",
+      "offset": "0x88ef30",
+      "signature": "fd7bbfa9fd030091019440393f000071",
+      "note": "(mixer track record) -> u8: DockToLMenuClick docks only tracks that pass it"
+    },
+    "mixer_track_separator": {
+      "kind": "field",
+      "offset": "0x38",
+      "note": "mixer track record: u8 separator before the strip (TFXForm.SeparatorMenuClick 0x57a340 writes it for the selected strips after FL's mixer SaveUndo 0x537c80, then 0x56cb30(form, 4)); no renaming"
+    },
+    "mixer_layout": {
+      "kind": "function",
+      "offset": "0x56cb30",
+      "signature": "fd7bbfa9fd030091f353bfa9f403012a",
+      "note": "(fxForm, 4): the mixer's layout after a dock change"
+    },
+    "fpc_pchar_to_ansistr": {
+      "kind": "function",
+      "offset": "0xe7b0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "FPC: (var dest: AnsiString, src: PChar, codepage < 2 = default)"
+    },
+    "fpc_ansistr_to_unicodestr": {
+      "kind": "function",
+      "offset": "0x14440",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4303d1",
+      "note": "FPC: (var dest: UnicodeString, src: AnsiString)"
+    },
+    "fpc_ansistr_release": {
+      "kind": "function",
+      "offset": "0xdba0",
+      "signature": "fd7bbfa9fd030091f34fbfa9010040f9",
+      "note": "FPC: AnsiString decr_ref(var s), sets s to nil"
+    },
+    "fl_app": {
+      "kind": "global_pointer",
+      "offset": "0x1e5f070",
+      "note": "FL's application object: +0x8 its state (VMT +0x160: safe to act, what the script API's callbacks check), +0x58 its window manager (VMT +200 (wm, window, 1): ui.showWindow, 0x923360)"
+    },
+    "fl_ui_holder": {
+      "kind": "global_pointer",
+      "offset": "0x21fb3c8",
+      "note": "+0xe90 the hint bar control (its +0x2b0 the hint text, UnicodeString)"
+    },
+    "transport_playing": {
+      "kind": "global_int",
+      "offset": "0x249c98c",
+      "note": "s32 non-zero while FL plays (transport.isPlaying 0x91d170)"
+    },
+    "mixer_volume_db_k": {
+      "kind": "global_data",
+      "offset": "0x2111abc",
+      "note": "float k of mixer.getTrackVolume's dB: x = vol * 1.25; dB = 0 at x = 1, else 20 log10((exp(x k) - 1) * 0.1), -inf at or below 0"
+    },
+    "mixer_route_active": {
+      "kind": "field",
+      "offset": "0x394",
+      "note": "mixer track record: u8 at +0x394 + dst * 8, 1 = sends to dst (mixer.getRouteSendActive 0x915ad0)"
+    },
+    "mixer_slot_count": {
+      "kind": "field",
+      "offset": "0x1568",
+      "note": "mixer track record: s32 effect slot count"
+    },
+    "fx_dock_left_area": {
+      "kind": "field",
+      "offset": "0xb30",
+      "note": "TFXForm: the left dock area DockToLMenuClick shows for Tag 0"
+    },
+    "fx_dock_right_area": {
+      "kind": "field",
+      "offset": "0xb28",
+      "note": "TFXForm: the right dock area for Tag 2"
+    },
+    "channel_vmt_name": {
+      "kind": "field",
+      "offset": "0x130",
+      "note": "channel VMT slot: (channel, var name: UnicodeString, 0), channels.getChannelName (0x90b5e0)"
+    },
+    "channel_event_base": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "channel: s32 its event base (channel << 16); + 8 = its target mixer track event (channels.setTargetFxTrack)"
+    },
+    "slot_name": {
+      "kind": "field",
+      "offset": "0x38",
+      "note": "effect slot object: UnicodeString name plugins.getPluginName gives when the plugin has no info record"
+    },
+    "plug_info": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "TFruityPlug: its info record (TFruityPlugInfo, packed: +0x4 LongName PAnsiChar)"
+    },
+    "plug_info_long_name": {
+      "kind": "field",
+      "offset": "0x4",
+      "note": "TFruityPlugInfo (packed): LongName, PAnsiChar (plugins.getPluginName)"
+    },
+    "fl_state_safe": {
+      "kind": "field",
+      "offset": "0x160",
+      "note": "VMT slot of fl_app +0x8: () -> u8, FL's 'safe to act now' the script API checks"
+    },
+    "fl_wm_show_window": {
+      "kind": "field",
+      "offset": "0xc8",
+      "note": "VMT slot of fl_app +0x58: (wm, window index u8, 1) shows FL's window (ui.showWindow)"
+    },
+    "fl_app_state": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "fl_app: its state object (VMT fl_state_safe)"
+    },
+    "fl_app_wm": {
+      "kind": "field",
+      "offset": "0x58",
+      "note": "fl_app: its window manager (VMT fl_wm_show_window)"
+    },
+    "fl_ui_hint_bar": {
+      "kind": "field",
+      "offset": "0xe90",
+      "note": "fl_ui_holder: the hint bar control"
+    },
+    "hint_bar_text": {
+      "kind": "field",
+      "offset": "0x2b0",
+      "note": "the hint bar control: UnicodeString its text with FL's codes (hint_text strips them)"
+    },
+    "slot_vmt_name": {
+      "kind": "field",
+      "offset": "0x130",
+      "note": "effect slot object VMT slot: (slot, var name: UnicodeString, 0), the name FL's mixer shows (plugins.getPluginName with userName, dis 0x935988)"
+    },
+    "mixer_track_dirty": {
+      "kind": "function",
+      "offset": "0x69b090",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "TrackDirty(track or -1): unless 0x1e60e80, calls vmt[0x1b0](device, track) on every controller in 0x21f7f18 (the script's OnDirtyMixerTrack), then sets flag 4 in 0x21f7ea0 (HW_Dirty_Mixer_Controls for OnRefresh); 0x69ad90 = flags | 7 + TrackDirty(-1); 14 callers (dis 0x69b090-0x69b12c)"
+    },
+    "clip_tool_apply": {
+      "kind": "function",
+      "offset": "0xa24b70",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(tool, callback, ctx): the Playlist clip tool applies its edit to each clip it edits (every drag step of a move or resize, the release, a right-click delete)"
+    },
+    "clip_list_add": {
+      "kind": "function",
+      "offset": "0x8c3a60",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "TPLRecChannel.Add (VMT +0xd0): (list, record) -> index; a new clip record with a new ID at +0x20 (the paint tool, paste)"
+    },
+    "clip_list_pack": {
+      "kind": "function",
+      "offset": "0x4f3530",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TRecChannel.Pack: (list) removes the records marked deleted (+0x4 = -1)"
+    },
+    "playlist_restore": {
+      "kind": "function",
+      "offset": "0x5345f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "FL's undo and redo of the Playlist area (from Apply 0x53a860): swaps each arrangement's clip list under *0x21fb920, restores the track records"
+    },
+    "clip_voice_start": {
+      "kind": "function",
+      "offset": "0x8d8ee0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(note, Playlist clip or NULL, offset) -> voice: FL starts a voice; for a clip, 0x836c10 PlayAudioClip builds the note (ID (500-track)<<16|0x60000000)"
+    },
+    "clip_voice_vmt": {
+      "kind": "global_data",
+      "offset": "0x17d4c28",
+      "note": "TMixVoiceAudioClip's method table: the voice FL renders a Playlist audio clip with"
+    },
+    "clip_voice_render": {
+      "kind": "field",
+      "offset": "0x130",
+      "note": "TMixVoiceAudioClip VMT slot: render(voice, _, mixbuf, &out, &frames, &finished, _) = 0x8d5120; *out is the voice's buffer FL clears with mix_zero_fn over 2 x block size"
+    },
+    "clip_voice_mixer": {
+      "kind": "field",
+      "offset": "0x278",
+      "note": "voice: s32 mixer track it is mixed into, read every block by 0x8d4020 (0x8d4050); set at start from channel +0x248 or the note's +0x7c (0x8d2d30)"
+    },
+    "clip_id": {
+      "kind": "field",
+      "offset": "0x20",
+      "note": "Playlist clip: u32 ID, new for each new record (TPLRecChannel.Add, 0x8be2e0), kept through moves and undo"
+    },
+    "mix_block_size": {
+      "kind": "global_int",
+      "offset": "0x249c9ec",
+      "note": "s32 frames FL renders per voice block"
+    },
+    "mix_zero_fn": {
+      "kind": "global_pointer",
+      "offset": "0x21f7230",
+      "note": "FL's fill function pointer: (buffer, count) clears a voice's buffer (0x8d5120 calls it with block size << 1)"
+    },
+    "clip_list_move": {
+      "kind": "function",
+      "offset": "0x4f2ac0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TRecChannel move of one record to a new position in the sorted list (via TPLRecChannel 0x8c0010 from the Playlist's single-clip drag 0x2bce8c); a hardware watchpoint on a dragged clip's position caught its memmove"
+    },
+    "playlist_grid_mouse_move": {
+      "kind": "function",
+      "offset": "0x2ba2e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "the Playlist grid's mouse move (once per drag event in the traces; calls the single-clip drag step 0x2bc440 and the selection drag 0xa25de0)"
+    },
+    "clip_voice_release": {
+      "kind": "field",
+      "offset": "0xe0",
+      "note": "voice VMT slot: release(voice, offset in block) = 0x8d3a20: the release envelope becomes the channel's declick envelope (global table at 0x249cb40 by channel +0x2cb), the release starts at that offset; 0x8d4f60 ends the voice once the envelope (+0x3c) is through"
+    },
+    "voice_declick_envelopes": {
+      "kind": "global_data",
+      "offset": "0x249cb40",
+      "note": "FL's release envelopes by declicking mode (pointer per mode, index = channel +0x2cb); the envelope's +0x3c is its length"
+    },
+    "voice_short_declick": {
+      "kind": "global_data",
+      "offset": "0x249cb70",
+      "note": "FL's short release envelope (0x8d3700 puts it on a releasing voice when FL's quick release is on); +0x3c its length (88 frames at 44.1 kHz)"
+    },
+    "editor_set_tool": {
+      "kind": "function",
+      "offset": "0x2a4550",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "SetTool(form, tool): writes form+0xc10, refreshes the grid, the eleven tool buttons' down state, cursor, hints"
+    },
+    "control_set_transparent": {
+      "kind": "function",
+      "offset": "0x41fb40",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "(control, 1): transparent, the controls below paint first"
+    },
+    "control_set_visible": {
+      "kind": "function",
+      "offset": "0x7e0c0",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "(control, visible)"
+    },
+    "control_bring_to_front": {
+      "kind": "function",
+      "offset": "0x77560",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "(control): on top of its siblings"
+    },
+    "theme_color_for_key": {
+      "kind": "function",
+      "offset": "0xb3b040",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(defaultBGR, key: UnicodeString, flags) -> BGR: the theme's color for a key"
+    },
+    "playlist_grid_mouse_down": {
+      "kind": "function",
+      "offset": "0x2b2e20",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "PianoPanelMouseDown(form, grid, button, shift, x, y): the OnMouseDown of the Playlist's and the Piano roll's grids"
+    },
+    "form_tool": {
+      "kind": "field",
+      "offset": "0xc10",
+      "note": "TEventEditForm: s32 current tool"
+    },
+    "form_tool_buttons": {
+      "kind": "field",
+      "offset": "0x1010",
+      "note": "TEventEditForm: the eleven tool buttons, 8 bytes each, by tool number"
+    },
+    "control_vmt_visible": {
+      "kind": "field",
+      "offset": "0x350",
+      "note": "TControl VMT slot: Visible getter"
+    },
+    "dib_fill_rect": {
+      "kind": "function",
+      "offset": "0x472fe0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TDIBmp FillRect(dib, rect by value, color 0xAARRGGBB, alpha 0..0x100)"
+    },
+    "dib_frame_rect": {
+      "kind": "function",
+      "offset": "0x472a20",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TDIBmp FrameRect(dib, rect, color, alpha, thickness): four fills inside rect"
+    },
+    "dib_round_frame": {
+      "kind": "function",
+      "offset": "0x46a220",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TDIBmp RoundFrame(dib, rect, radius, thickness, color, alpha, 1, 1): FL's selected-strip outline in AUTracksPanelPaint"
+    },
+    "dib_disc": {
+      "kind": "function",
+      "offset": "0x46d010",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TDIBmp Disc(dib, color; float cx, cy, inner, radius, alpha 1.0): antialiased disc, a ring when inner > 1"
+    },
+    "dib_text": {
+      "kind": "function",
+      "offset": "0x477400",
+      "signature": "fd7bbfa9fd030091f353bfa9ff8300d1",
+      "note": "TDIBmp Text(dib, TQuickFont, UnicodeString, int rect[4], flags, color, alpha); flags: 0 left and centered vertically, cut at the last whole character; 0x40 ends in an ellipsis; 0x1 right, 0x2 centered horizontally; 0x800 cuts at a word"
+    },
+    "control_paint_to": {
+      "kind": "function",
+      "offset": "0x41b520",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(control, dib, x, y): FL paints a graphic control into a DIB at x, y under the DIB's clip (drag thumbnails, wheel caches)"
+    },
+    "control_set_metrics": {
+      "kind": "function",
+      "offset": "0x41b3a0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(control, metrics): the control's (and its children's) interface metrics record"
+    },
+    "control_invalidate_rect": {
+      "kind": "function",
+      "offset": "0x420170",
+      "signature": "fd7bbfa9fd030091f34fbfa9ffc300d1",
+      "note": "InvalidateRect(control, rect by value): FL paints that part of the control in its next pass"
+    },
+    "control_capture": {
+      "kind": "function",
+      "offset": "0x41b030",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "(control): FL's mouse capture (global 0x1de80d8)"
+    },
+    "control_release": {
+      "kind": "function",
+      "offset": "0x41b070",
+      "signature": "fd7bbfa9fd03009161ce00b021600391",
+      "note": "(control): releases FL's mouse capture"
+    },
+    "theme_apply_style": {
+      "kind": "function",
+      "offset": "0xb3a310",
+      "signature": "fd7bbfa9fd030091f353bfa9ff8304d1",
+      "note": "(control, recurse): FL's theme pass by the style key at +0x3d8; a no-op until a theme file loaded"
+    },
+    "header_meter_draw": {
+      "kind": "function",
+      "offset": "0x845760",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(float 0.85, dib, rect, mixer track, playlist track): FL's level meter on a Playlist header strip"
+    },
+    "header_strip_invalidate": {
+      "kind": "function",
+      "offset": "0x2c2420",
+      "signature": "fd7bbfa9fd030091ff4300d1e10300aa",
+      "note": "(playlist form): invalidates the header column's strip; FL's UI timer calls it every tick while playing"
+    },
+    "wheel_create": {
+      "kind": "function",
+      "offset": "0x5a5ad0",
+      "signature": "fd7bbfa9fd030091ffc306d1e00b00f9",
+      "note": "TVectorWheel.Create(vmt, 1, owner)"
+    },
+    "wheel_set_options": {
+      "kind": "function",
+      "offset": "0x59fb90",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "TVectorWheel option bits (wheel, bits): the mixer's pan 0x202 (bipolar), send and slot mix 0x200"
+    },
+    "wheel_set_color": {
+      "kind": "function",
+      "offset": "0x5b6c30",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(wheel, index 0..4, color): the wheel's colors at +0x580"
+    },
+    "wheel_set_style": {
+      "kind": "function",
+      "offset": "0x5b6fc0",
+      "signature": "fd7bbfa9fd03009101f01539e10300aa",
+      "note": "(wheel, 0): part of FL's knob setup 0x55f190"
+    },
+    "wheel_setup_a": {
+      "kind": "function",
+      "offset": "0x5a1880",
+      "signature": "fd7bbfa9fd03009101a804b9e10300aa",
+      "note": "(wheel, 0): part of FL's knob setup 0x55f190"
+    },
+    "wheel_setup_b": {
+      "kind": "function",
+      "offset": "0x5a18b0",
+      "signature": "fd7bbfa9fd03009101ac04b9e10300aa",
+      "note": "(wheel, 0): part of FL's knob setup 0x55f190"
+    },
+    "wheel_setup_c": {
+      "kind": "function",
+      "offset": "0x5a5170",
+      "signature": "fd7bbfa9fd0300910148218b223c05b9",
+      "note": "(wheel, 0 | 1, 0): FL's mixer layout 0x5588a0 calls it twice on each knob"
+    },
+    "wheel_add_detent": {
+      "kind": "function",
+      "offset": "0x5a54c0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(float, wheel, value): FL's mixer layout on the pan knob at its default"
+    },
+    "color_lighten": {
+      "kind": "function",
+      "offset": "0x6dfac0",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4300d1",
+      "note": "Lighten(color, delta) per channel, clamped"
+    },
+    "wheel_change_generic": {
+      "kind": "function",
+      "offset": "0x56f330",
+      "signature": "fd7bbfa9fd030091202840b9217044b9",
+      "note": "TFXForm.MixSend1WheelChange(form, wheel): ProcessRECEvent(wheel.Tag, wheel.Value, 0x3dd); any wheel with an event ID in Tag"
+    },
+    "wheel_hint_generic": {
+      "kind": "function",
+      "offset": "0x56f350",
+      "signature": "fd7bbfa9fd030091202840b9217044b9",
+      "note": "(form, wheel): ProcessRECEvent(Tag, Value, 4), FL's hint of the event"
+    },
+    "wheel_vmt": {
+      "kind": "global_data",
+      "offset": "0x16b6f10",
+      "note": "TVectorWheel's VMT"
+    },
+    "paintbox_vmt": {
+      "kind": "global_data",
+      "offset": "0x16baea0",
+      "note": "TQuickPaintBox's VMT; Create at VMT +0x188, OnPaint at +0x448/+0x450"
+    },
+    "wheel_sweep": {
+      "kind": "global_data",
+      "offset": "0x13d2cb4",
+      "note": "float 1.5 pi: the sweep FL's knob setup writes at +0x5b8 and +0x5bc"
+    },
+    "wheel_detent_k": {
+      "kind": "global_data",
+      "offset": "0x13d2990",
+      "note": "float FL's mixer layout passes to wheel_add_detent for the pan knob"
+    },
+    "mixer_look_mode": {
+      "kind": "global_int",
+      "offset": "0x1e614c4",
+      "note": "s32; not 7: FL's mixer layout darkens a knob's color 3 by 0x60606"
+    },
+    "header_strip_inset_k": {
+      "kind": "global_data",
+      "offset": "0x13a37c4",
+      "note": "float: the header strip's right inset is rint(this * metrics scale + header_strip_inset_c)"
+    },
+    "header_strip_inset_c": {
+      "kind": "global_data",
+      "offset": "0x13a3e38",
+      "note": "double, see header_strip_inset_k"
+    },
+    "header_meter_scale": {
+      "kind": "global_data",
+      "offset": "0x13a6940",
+      "note": "float 0.85 FL passes to header_meter_draw"
+    },
+    "header_selected_color": {
+      "kind": "global_int",
+      "offset": "0x249d328",
+      "note": "u32 the selected track's strip outline color AUTracksPanelPaint passes to dib_round_frame"
+    },
+    "setting_pl_audio_meters": {
+      "kind": "global_byte",
+      "offset": "0x1e60ec1",
+      "note": "FL's ShowPLAudioTracksMeters: it meters Audio track headers itself"
+    },
+    "setting_pl_instrument_meters": {
+      "kind": "global_byte",
+      "offset": "0x1e60ec2",
+      "note": "FL's ShowPLInstrumentTracksMeters"
+    },
+    "mixer_slot_mix_wheel": {
+      "kind": "global_pointer",
+      "offset": "0x249c578",
+      "note": "the mixer slot list's first mix TVectorWheel (stride 0x20 per slot)"
+    },
+    "control_canvas": {
+      "kind": "field",
+      "offset": "0x3a8",
+      "note": "TControl: its TQuickControlCanvasEx"
+    },
+    "canvas_dib": {
+      "kind": "field",
+      "offset": "0xa0",
+      "note": "canvas: the TDIBmp being painted, NULL outside a paint"
+    },
+    "canvas_metrics": {
+      "kind": "field",
+      "offset": "0xb8",
+      "note": "canvas: the metrics record (+0xc float scale, +0x20 int line, +0x34 int corner)"
+    },
+    "metrics_scale": {
+      "kind": "field",
+      "offset": "0xc",
+      "note": "metrics record: float FL pixels per point"
+    },
+    "metrics_line": {
+      "kind": "field",
+      "offset": "0x20",
+      "note": "metrics record: s32 a scaled line"
+    },
+    "metrics_corner": {
+      "kind": "field",
+      "offset": "0x34",
+      "note": "metrics record: s32 the scaled radius FL passes to dib_round_frame"
+    },
+    "dib_clip": {
+      "kind": "field",
+      "offset": "0xe0",
+      "note": "TDIBmp: clip left, top, right, bottom (s32, origin-relative)"
+    },
+    "control_tag": {
+      "kind": "field",
+      "offset": "0x28",
+      "note": "TComponent.Tag (8 bytes); a knob's event ID"
+    },
+    "control_on_paint": {
+      "kind": "field",
+      "offset": "0x448",
+      "note": "TQuickPaintBox.OnPaint code (data at +8), called (data, sender); TVectorWheel.OnChange at the same offset"
+    },
+    "wheel_on_hint": {
+      "kind": "field",
+      "offset": "0x318",
+      "note": "TVectorWheel hint event code (data at +8), called (data, wheel)"
+    },
+    "control_on_mouse_down": {
+      "kind": "field",
+      "offset": "0x1c0",
+      "note": "OnMouseDown code (data at +8): (data, sender, button, shift, x, y)"
+    },
+    "control_on_mouse_move": {
+      "kind": "field",
+      "offset": "0x1f0",
+      "note": "OnMouseMove code: (data, sender, shift, x, y)"
+    },
+    "control_on_mouse_up": {
+      "kind": "field",
+      "offset": "0x200",
+      "note": "OnMouseUp code: (data, sender, button, shift, x, y)"
+    },
+    "control_on_mouse_leave": {
+      "kind": "field",
+      "offset": "0x1e0",
+      "note": "OnMouseLeave code: (data, sender)"
+    },
+    "control_on_mouse_wheel": {
+      "kind": "field",
+      "offset": "0x210",
+      "note": "OnMouseWheel code: (data, sender, shift, delta, TPoint by value, var handled) as AUTracksPanelMouseWheel 0x2f4790"
+    },
+    "control_vmt_create": {
+      "kind": "field",
+      "offset": "0x188",
+      "note": "VMT slot: Create(vmt, 1, owner)"
+    },
+    "control_vmt_set_parent": {
+      "kind": "field",
+      "offset": "0x3c8",
+      "note": "VMT slot: SetParent(control, parent)"
+    },
+    "control_vmt_invalidate": {
+      "kind": "field",
+      "offset": "0x428",
+      "note": "VMT slot: Invalidate(control)"
+    },
+    "wheel_vmt_set_range": {
+      "kind": "field",
+      "offset": "0x4a8",
+      "note": "TVectorWheel VMT slot: SetRange(wheel, 0 min | 1 max, value)"
+    },
+    "wheel_vmt_set_default": {
+      "kind": "field",
+      "offset": "0x4a0",
+      "note": "TVectorWheel VMT slot: SetDefault(wheel, value)"
+    },
+    "wheel_vmt_set_value": {
+      "kind": "field",
+      "offset": "0x4b8",
+      "note": "TVectorWheel VMT slot: SetValue(wheel, value, notify): notify fires OnChange"
+    },
+    "wheel_vmt_set_base": {
+      "kind": "field",
+      "offset": "0x530",
+      "note": "TVectorWheel VMT slot: its base color (stores +0x544)"
+    },
+    "wheel_vmt_528": {
+      "kind": "field",
+      "offset": "0x528",
+      "note": "TVectorWheel VMT slot (wheel, &value, 0): FL's mixer layout calls it with the default"
+    },
+    "wheel_style_key": {
+      "kind": "field",
+      "offset": "0x3d8",
+      "note": "TControl: theme style key (UnicodeString)"
+    },
+    "mixer_track_pan_wheel": {
+      "kind": "field",
+      "offset": "0x1508",
+      "note": "mixer track record: its pan TVectorWheel"
+    },
+    "main_wheel_menu": {
+      "kind": "field",
+      "offset": "0xc70",
+      "note": "TFruityLoopsMainForm.WheelMenu: FL's knob menu (OnPopup WheelMenuPopup 0x3bbb50 reads PopupComponent's Tag)"
+    },
+    "header_name_fonts": {
+      "kind": "global_data",
+      "offset": "0x21fb9d8",
+      "note": "TQuickFont pointers AUTracksPanelPaint draws track names with, by size index (0: 24 px, upright, the smallest name font)"
+    },
+    "wheel_look_ground": {
+      "kind": "field",
+      "offset": "0x98",
+      "note": "TVectorWheel: its ground color; copied from FL's live knob at each stamp"
+    },
+    "wheel_look_base": {
+      "kind": "field",
+      "offset": "0x544",
+      "note": "TVectorWheel: its base value (u32), also passed to the VMT's set-base"
+    },
+    "wheel_look_color0": {
+      "kind": "field",
+      "offset": "0x580",
+      "note": "TVectorWheel: color 0 of five (u32 each, +0x580 to +0x590)"
+    },
+    "wheel_look_color1": {
+      "kind": "field",
+      "offset": "0x584",
+      "note": "TVectorWheel: color 1"
+    },
+    "wheel_look_color2": {
+      "kind": "field",
+      "offset": "0x588",
+      "note": "TVectorWheel: color 2"
+    },
+    "wheel_look_color3": {
+      "kind": "field",
+      "offset": "0x58c",
+      "note": "TVectorWheel: color 3 (FL's mixer layout lightens it by 0xc for color 4)"
+    },
+    "wheel_look_color4": {
+      "kind": "field",
+      "offset": "0x590",
+      "note": "TVectorWheel: color 4"
+    },
+    "wheel_look_size_a": {
+      "kind": "field",
+      "offset": "0x594",
+      "note": "TVectorWheel: the first size float its theme pass doesn't set as FL's own knob has it"
+    },
+    "wheel_look_size_b": {
+      "kind": "field",
+      "offset": "0x598",
+      "note": "TVectorWheel: the second size float"
+    },
+    "wheel_look_size_c": {
+      "kind": "field",
+      "offset": "0x5b0",
+      "note": "TVectorWheel: the third size float"
+    },
+    "wheel_look_5c4": {
+      "kind": "field",
+      "offset": "0x5c4",
+      "note": "TVectorWheel: the last field copied from FL's live knob"
+    },
+    "wheel_min": {
+      "kind": "field",
+      "offset": "0x468",
+      "note": "TCustomWheel.Min (s32), the event's raw units"
+    },
+    "wheel_max": {
+      "kind": "field",
+      "offset": "0x46c",
+      "note": "TCustomWheel.Max (s32)"
+    },
+    "wheel_step": {
+      "kind": "field",
+      "offset": "0x500",
+      "note": "TCustomWheel: u32 step FL's mixer-knob setup writes as max >> 3 (pan, volume) or >> 4 (slot mix)"
+    },
+    "wheel_setup_50a": {
+      "kind": "field",
+      "offset": "0x50a",
+      "note": "u16 FL's pan and volume knob setup sets to 4 (0x55f190)"
+    },
+    "wheel_setup_516": {
+      "kind": "field",
+      "offset": "0x516",
+      "note": "u8 FL's mixer-knob setup sets to 1"
+    },
+    "wheel_setup_57a": {
+      "kind": "field",
+      "offset": "0x57a",
+      "note": "u8 FL's mixer-knob setup sets to 1"
+    },
+    "wheel_setup_57b": {
+      "kind": "field",
+      "offset": "0x57b",
+      "note": "u8 FL's mixer-knob setup sets to 8"
+    },
+    "wheel_setup_57e": {
+      "kind": "field",
+      "offset": "0x57e",
+      "note": "u8 FL's mixer-knob setup sets to 2"
+    },
+    "wheel_setup_57f": {
+      "kind": "field",
+      "offset": "0x57f",
+      "note": "u8 FL's mixer-knob setup sets to 0"
+    },
+    "wheel_sweep_from": {
+      "kind": "field",
+      "offset": "0x5b8",
+      "note": "float: the sweep FL's knob setup writes (wheel_sweep)"
+    },
+    "wheel_sweep_to": {
+      "kind": "field",
+      "offset": "0x5bc",
+      "note": "float: the same sweep, its second copy"
+    },
+    "clip_voice_channel": {
+      "kind": "field",
+      "offset": "0x270",
+      "note": "TMixVoiceAudioClip: its channel (pointer)"
+    },
+    "channel_declick_mode": {
+      "kind": "field",
+      "offset": "0x2cb",
+      "note": "channel: its declicking mode (u8, low 3 bits index voice_declick_envelopes)"
+    },
+    "declick_envelope_frames": {
+      "kind": "field",
+      "offset": "0x3c",
+      "note": "a release envelope: its length in frames (s32)"
+    },
+    "channel_ui_view": {
+      "kind": "field",
+      "offset": "0x60",
+      "note": "*channel_ui + this: the view 0x40bb3c refreshes after a channel target write"
+    },
+    "channel_ui_refresh_slot": {
+      "kind": "field",
+      "offset": "0xd0",
+      "note": "that view's VMT slot called with (-1, 1): its refresh"
+    },
+    "dock_show_area_frame": {
+      "kind": "field",
+      "offset": "0x100",
+      "note": "DockToLMenuClick's nested show-area procedure reads the form at its frame pointer minus this"
+    },
+    "project_open_ui": {
+      "kind": "function",
+      "offset": "0x7719e0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "OpenFile(self, path: UnicodeString, flags): FL's open of a file the user chose (File > Open, recent projects, the Browser's Open, a drop on FL, application:openFile:); asks about unsaved changes, then 0x39be50(path); returns True when it opened"
+    },
+    "font_size": {
+      "kind": "field",
+      "offset": "0x3c",
+      "note": "TQuickFont: its size, float, FL pixels (26 for the Playlist name font at 2x)"
+    },
+    "glyph_dib": {
+      "kind": "field",
+      "offset": "0x60",
+      "note": "a glyph: its TDIBmp (+0x90 width, +0x94 height; two frames side by side)"
+    },
+    "led_glyph": {
+      "kind": "global_pointer",
+      "offset": "0x21116c8",
+      "note": "FL's LED glyph (the mixer slot's mute switch)"
+    },
+    "led_glyph_locked": {
+      "kind": "global_pointer",
+      "offset": "0x21116b0",
+      "note": "FL's LED glyph for a slot kept out of solo"
+    },
+    "mixer_slot_arrow_button": {
+      "kind": "global_pointer",
+      "offset": "0x249c560",
+      "note": "the mixer slot list's first arrow TQuickBtn (stride 0x20 per slot); OnMouseDown 0x569110"
+    },
+    "fx_menu_list_flag": {
+      "kind": "field",
+      "offset": "0x2019",
+      "note": "TFXForm byte: PluginMenu opens on its plug-in list (FL's left press on an empty slot sets it)"
+    },
+    "main_fx_more_menu": {
+      "kind": "field",
+      "offset": "0x2190",
+      "note": "TFruityLoopsMainForm: FXMoreMenu, the item FL clicks for a middle press on a slot"
+    },
+    "menu_item_vmt_click": {
+      "kind": "field",
+      "offset": "0x208",
+      "note": "TMenuItem VMT slot: Click(item)"
+    },
+    "rack_vmt_toggle_editor": {
+      "kind": "field",
+      "offset": "0x1a8",
+      "note": "slot object (TPluginRack) VMT slot: (rack, -1) its editor shown or hidden (FL's release on a loaded slot, 0x4095b0)"
+    },
+    "rack_vmt_rename": {
+      "kind": "field",
+      "offset": "0x1d0",
+      "note": "slot object VMT slot: (rack, x, y, 0) FL's name, colour and icon dialog at FL's screen pixels (0x404d10)"
+    },
+    "rack_slot": {
+      "kind": "field",
+      "offset": "0x124",
+      "note": "slot object: its slot index"
+    },
+    "rack_solo_locked": {
+      "kind": "field",
+      "offset": "0x13a",
+      "note": "slot object: byte, kept out of solo"
+    },
+    "fx_slot_solo": {
+      "kind": "function",
+      "offset": "0x568d40",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(track, slot): FL's solo of a slot (Command + click on its switch)"
+    },
+    "fx_slot_lock": {
+      "kind": "function",
+      "offset": "0x568f30",
+      "signature": "fd7bbfa9fd030091e203002a03ae82d2",
+      "note": "(track, slot): a slot kept out of solo, or back (Shift + click on its switch)"
+    },
+    "fx_slot_move": {
+      "kind": "function",
+      "offset": "0x57e4c0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(from, to): the current slot's track, slot from moved before slot to, FL's entry move effect slot"
+    },
+    "fx_slot_swap": {
+      "kind": "function",
+      "offset": "0x57dff0",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(index, undo): the current slot swapped with slot index (Shift + wheel), wrapping, FL's entry"
+    },
+    "theme_drop_line": {
+      "kind": "global_int",
+      "offset": "0x249d274",
+      "note": "u32 FL's drop position colour (FxSlotDropPosIndicator), as FL passes it to FillRect"
+    },
+    "undo_save_replace_effect": {
+      "kind": "function",
+      "offset": "0x539010",
+      "signature": "fd7bbfa9fd030091f353bfa9f557bfa9",
+      "note": "(undo, name, track, slot): FL's entry replace effect plugin, before a slot's load"
+    },
+    "undo_save_track_effect": {
+      "kind": "function",
+      "offset": "0x5383f0",
+      "signature": "fd7bbfa9fd030091f353bfa9ff4303d1",
+      "note": "(undo, name, track): FL's entry insert effect plugin for a drop on a strip"
+    },
+    "fx_first_free_slot": {
+      "kind": "function",
+      "offset": "0x5752b0",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "(track): the first empty effect slot, one more slot when none is"
+    },
+    "fx_load_file": {
+      "kind": "function",
+      "offset": "0x5753c0",
+      "signature": "fd7bbfa9fd030091f353bfa9f303002a",
+      "note": "(track, file): an effect file loaded into the track's first free slot (FL's drop on a strip)"
+    },
+    "preset_is_kind": {
+      "kind": "function",
+      "offset": "0x4a2150",
+      "signature": "fd7bbfa9fd030091ff430ad1e00300f9",
+      "note": "(file, kind, flag): FL's test of a preset file; 0x32, 1: an effect"
+    },
+    "main_drop_target": {
+      "kind": "field",
+      "offset": "0x13a8",
+      "note": "TFruityLoopsMainForm.DropFileTarget: FL's file drop target (Browser, Finder, its picker)"
+    },
+    "drop_target_current": {
+      "kind": "field",
+      "offset": "0xe8",
+      "note": "FL's drop target: the control a file drag is over now (0xd8c6f0 reads it)"
+    },
+    "eventedit_drop_files": {
+      "kind": "function",
+      "offset": "0x2c4640",
+      "signature": "fd7bbfa9fd030091f353bfa9f55bbfa9",
+      "note": "TEventEditForm VMT +0x6c8 (form, files, point, var effect) -> handled: files dropped on an event-editor form"
+    },
+    "strings_vmt_count": {
+      "kind": "field",
+      "offset": "0x100",
+      "note": "TStrings VMT slot: Count"
+    },
+    "strings_vmt_get": {
+      "kind": "field",
+      "offset": "0xf0",
+      "note": "TStrings VMT slot: Get(list, var string, index)"
+    },
+    "rack_editor_holder": {
+      "kind": "field",
+      "offset": "0xa0",
+      "note": "slot object: its plug-in wrapper (+8: the editor form, NULL until made)"
+    },
+    "dib_bits": {
+      "kind": "field",
+      "offset": "0x60",
+      "note": "TDIBmp: pointer to the pixel at its origin"
+    },
+    "dib_bpp": {
+      "kind": "field",
+      "offset": "0x80",
+      "note": "TDIBmp: bits per pixel (0x18 or 0x20)"
+    },
+    "dib_stride": {
+      "kind": "field",
+      "offset": "0x88",
+      "note": "TDIBmp: row stride in bytes (int64)"
+    },
+    "dib_width": {
+      "kind": "field",
+      "offset": "0x90",
+      "note": "TDIBmp: width (a glyph strip: all its frames)"
+    },
+    "dib_height": {
+      "kind": "field",
+      "offset": "0x94",
+      "note": "TDIBmp: height"
+    },
+    "plugin_wrapper_form": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "a slot's plug-in wrapper (rack_editor_holder): its editor form, NULL until made"
+    },
+    "mixer_slot_switch": {
+      "kind": "global_pointer",
+      "offset": "0x249c568",
+      "note": "the mixer slot list's first switch TQuickBtn, its LED (stride 0x20 per slot; PopupMenu WheelMenu, OnClick 0x56f330)"
+    },
+    "control_captured": {
+      "kind": "global_pointer",
+      "offset": "0x1de80d8",
+      "note": "the control holding FL's mouse capture (set by 0x41b030 control_capture, cleared by 0x41b070 control_release), NULL when none"
+    },
+    "drop_target_data": {
+      "kind": "field",
+      "offset": "0x198",
+      "note": "FL's drop target: its data object (0xc73080 reads its file list through it)"
+    },
+    "drop_data_files": {
+      "kind": "field",
+      "offset": "0x30",
+      "note": "a drop target's data object: the dragged files (TStrings), as DropFileTargetGetDropEffect 0x3e9570 reads them during a drag"
+    },
+    "dib_vector": {
+      "kind": "function",
+      "offset": "0x47a2b0",
+      "signature": "fd7bbfa9fd030091f34fbfa9f30300aa",
+      "note": "TDIBmp Vector(dib) -> FL's vector interface (Agg2DIntf on Blend2D), attached to the bitmap on first use (0x47a1a0); FL's knobs draw with it"
+    },
+    "dib_vector_origin": {
+      "kind": "function",
+      "offset": "0x47a2f0",
+      "signature": "fd7bbfa9fd030091f353bfa9f30300aa",
+      "note": "(dib): the vector interface's resetTransformations, then translate to the bitmap's origin (+0x78, +0x7c): coordinates are the control's own"
+    },
+    "dib_set_clip": {
+      "kind": "function",
+      "offset": "0x47e780",
+      "signature": "fd7bbfa9fd030091ff4300d1e50300aa",
+      "note": "SetClip(dib, rect by value, flags): FL's clip; flag 1 also sets the vector interface's clip box (+0x3e0)"
+    },
+    "vector_fill_color": {
+      "kind": "field",
+      "offset": "0xd0",
+      "note": "Agg2DIntf VMT: fillColor(int 0xAABBGGRR)"
+    },
+    "vector_line_color": {
+      "kind": "field",
+      "offset": "0xe8",
+      "note": "Agg2DIntf VMT: lineColor(int 0xAABBGGRR)"
+    },
+    "vector_line_width": {
+      "kind": "field",
+      "offset": "0x150",
+      "note": "Agg2DIntf VMT: lineWidth(double)"
+    },
+    "vector_reset_path": {
+      "kind": "field",
+      "offset": "0x290",
+      "note": "Agg2DIntf VMT: resetPath()"
+    },
+    "vector_move_to": {
+      "kind": "field",
+      "offset": "0x298",
+      "note": "Agg2DIntf VMT: moveTo(double x, double y)"
+    },
+    "vector_line_to": {
+      "kind": "field",
+      "offset": "0x2a8",
+      "note": "Agg2DIntf VMT: lineTo(double x, double y)"
+    },
+    "vector_arc_to": {
+      "kind": "field",
+      "offset": "0x2d8",
+      "note": "Agg2DIntf VMT: arcTo(double rx, ry, angle, bool largeArc, bool sweep, double x, y), SVG's elliptic arc"
+    },
+    "vector_close_polygon": {
+      "kind": "field",
+      "offset": "0x330",
+      "note": "Agg2DIntf VMT: closePolygon()"
+    },
+    "vector_draw_path": {
+      "kind": "field",
+      "offset": "0x338",
+      "note": "Agg2DIntf VMT: drawPath(int flag): 0 fill, 1 stroke"
+    },
+    "menu_style": {
+      "kind": "global_pointer",
+      "offset": "0x21f7000",
+      "note": "FL's menu style (TQuickMenuProp, made in 0x650a90): colors +0x38 border, +0x3c ground, +0x40 text, +0x44 selected, +0x48 selected text"
+    },
+    "menu_style_font": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "TQuickMenuProp: the TQuickFont of a normal menu item (0x64cac0)"
+    },
+    "control_color": {
+      "kind": "field",
+      "offset": "0x98",
+      "note": "TControl.Color (FL's 0x00BBGGRR): an editor form's base ground, themed by FL at paint time"
+    },
+    "font_color": {
+      "kind": "field",
+      "offset": "0x90",
+      "note": "TQuickFont: its color (0x00BBGGRR); a tool button's idle glyph color, the theme's TextColor"
+    },
+    "piano_roll_form": {
+      "kind": "global_pointer",
+      "offset": "0x21110f0",
+      "note": "FL's Piano roll form (TEventEditForm, mode 1) with a channel; NULL until the Piano roll is first shown (written in 0x291360; ShowPianoRollActionExecute 0x9ad280)"
+    },
+    "event_forms": {
+      "kind": "global_pointer",
+      "offset": "0x21110d8",
+      "note": "FL's list (TList) of its Piano rolls and event editors (FL's form factory 0x276220 adds modes 0 and 1; FL's close 0x297120 takes a closed one out and frees it); the Playlist isn't in it"
+    },
+    "event_forms_items": {
+      "kind": "field",
+      "offset": "0x8",
+      "note": "TList: its item array"
+    },
+    "event_forms_count": {
+      "kind": "field",
+      "offset": "0x10",
+      "note": "TList: its count (s32)"
+    },
+    "event_form_active": {
+      "kind": "global_pointer",
+      "offset": "0x21110e0",
+      "note": "the event-edit form FL's keys and menus go to (written by 0x27b2e0; the script's playlist.selectTool uses it)"
+    },
+    "form_main_panel": {
+      "kind": "field",
+      "offset": "0xf80",
+      "note": "TEventEditForm: its main grid, in every mode: the Playlist's TEventPanel_AU (also at +0xf50), the Piano roll's TEventPanel_PR (also at +0xe80); set once by FL's form factory 0x276220"
+    },
+    "vector_factory": {
+      "kind": "global_pointer",
+      "offset": "0x24a31e8",
+      "note": "FL's factory of vector interfaces (libblend2d's AggCreateInstance), called by 0x47a1a0 without a check when a bitmap first needs its interface"
+    },
+    "dib_vector_interface": {
+      "kind": "field",
+      "offset": "0x68",
+      "note": "TDIBmp: its vector interface, NULL until first asked for (0x47a2b0)"
+    },
+    "button_font": {
+      "kind": "field",
+      "offset": "0x3f0",
+      "note": "TQuickBtn: its TQuickFont"
+    }
+  }
+}

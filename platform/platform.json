@@ -1,0 +1,16 @@
+{
+  "abi": "0.2",
+  "macos_min": "13.0",
+  "settings": [
+    {"key": "log_level", "label": "Log level", "type": "choice", "default": "info", "options": [["info", "info"], ["debug", "debug"]],
+     "help": "debug also logs every event and click (Library/Logs/Fruity Mods/fruitymods.log)."},
+    {"type": "section", "label": "Projects"},
+    {"key": "platform.backup_on_open", "label": "Back up projects when they are opened", "type": "bool", "default": true,
+     "help": "A copy of each project FL with mods opens, made before FL reads it and kept in Project Backups: from the Fruity Mods app and inside FL (File > Open, recent projects, the Browser, a file dropped on FL or opened from the Finder). New projects, templates and FL's demos aren't copied."},
+    {"key": "platform.backup_keep", "label": "Backups kept per project", "type": "choice", "default": "10",
+     "options": [["5", "5"], ["10", "10"], ["25", "25"], ["50", "50"], ["0", "All"]],
+     "help": "The oldest go when a project has more."},
+    {"type": "section", "label": "Shortcuts", "help": "ctrl+<key> or ctrl+shift+<key>; FL keeps the keys while it takes text."},
+    {"type": "shortcut", "command": "settings", "label": "Open this window", "default": "ctrl+,"}
+  ]
+}
