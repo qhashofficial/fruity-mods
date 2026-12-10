@@ -1,8 +1,10 @@
 #!/bin/bash
 # Screenshots of every screen for app/README.md, into app/docs/screenshots/, drawn by the built app itself
 # (FRUITYMODS_SNAPSHOT) in a demo home: a fake FL Studio, a demo platform and mods, recent projects, backups and a log,
-# all in a temporary folder. The real support folder, FL Studio and its settings are never touched; the open tool is
-# /usr/bin/true, so nothing can be launched. Prints each picture's path.
+# all in a temporary folder. The fake FL Studio and the build folder sit inside the demo home, so every path the
+# window shows starts with ~ and no temporary path gets into a screenshot. The real support folder, FL Studio and its
+# settings are never touched; the open tool is /usr/bin/true, so nothing can be launched. Prints each picture's
+# path.
 # Usage: app/tools/screenshots.sh [<Fruity Mods.app>]   (default build/Fruity Mods.app; make app first)
 set -eu
 cd "$(dirname "$0")/../.."
@@ -12,8 +14,9 @@ S=$(mktemp -d "${TMPDIR:-/tmp}/fruitymods-demo.XXXXXX") && S=$(cd "$S" && pwd)
 trap 'rm -rf "$S"' EXIT
 H="$S/home"
 REAL_HOME=$(eval echo "~$(id -un)")   # cfprefsd keeps preferences in the account's home whatever $HOME says
-mkdir -p "$H" "$S/Applications" "$S/bundle/platform" "$S/dist" "$OUT"
-export HOME="$H" CFFIXED_USER_HOME="$H" FLMODS_SEARCH_DIRS="$S/Applications" FLMODS_APPS_DIR="$S/Applications" \
+DIST="$H/Dev/fruity-mods/build/dist"
+mkdir -p "$H/Applications" "$S/bundle/platform" "$DIST" "$OUT"
+export HOME="$H" CFFIXED_USER_HOME="$H" FLMODS_SEARCH_DIRS="$H/Applications" FLMODS_APPS_DIR="$H/Applications" \
   FLMODS_BUNDLE_DIR="$S/bundle" FLMODS_FL_REG="$S/reg.xml" FLMODS_OPEN_TOOL=/usr/bin/true
 unset FLMODS_SUPPORT_DIR FLMODS_LOG_DIR
 SUPPORT="$H/Library/Application Support/Fruity Mods"
@@ -21,7 +24,7 @@ FM="$APP/Contents/MacOS/FruityMods"
 COMMIT=$(git rev-parse --short HEAD)
 
 # A fake FL Studio and a platform that supports it.
-FL="$S/Applications/FL Studio 2026.app"
+FL="$H/Applications/FL Studio 2026.app"
 mkdir -p "$FL/Contents/Libs"
 printf 'demo engine' > "$FL/Contents/Libs/FLEngine_x64.dylib"
 printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.image-line.flstudio</string><key>CFBundleVersion</key><string>26.2.0.5708</string></dict></plist>\n' > "$FL/Contents/Info.plist"
@@ -42,7 +45,7 @@ mod() {  # mod <id> <json>
   printf '%s\n' "$2" > "$S/bundle/mods/$1/mod.json"
   printf 'demo' > "$S/bundle/mods/$1/$1.dylib"
 }
-mod sync '{"manifest": 1, "id": "sync", "name": "Sync Workflow", "version": "0.1.0", "commit": "'"$COMMIT"'", "api": "0.2", "internal_abi": "3f9a1c2b7d4e", "order": 10, "author": "Fruity Mods",
+mod sync '{"manifest": 1, "id": "sync", "name": "Sync Workflow", "version": "0.1.0", "channel": "nightly", "commit": "'"$COMMIT"'", "api": "0.2", "internal_abi": "3f9a1c2b7d4e", "order": 10, "author": "Fruity Mods",
  "description": "Playlist track N plays through mixer track N. Channel groups, volume and pan knobs and meters on the track headers, the chain panel, and names and colors kept in step between the Playlist and the mixer.",
  "settings": [{"key": "ableton_mode", "label": "Sync mode", "type": "bool", "default": true, "help": "Playlist tracks and mixer channels stay in step: track N plays on mixer track N."},
               {"key": "chain_panel", "label": "Chain panel", "type": "bool", "default": true, "help": "The selected track'"'"'s mixer effects, shown in the Playlist."},
@@ -57,11 +60,11 @@ mod radial '{"manifest": 1, "id": "radial", "name": "Radial Tools", "version": "
  "description": "Ctrl + middle mouse button opens a ring of FL Studio'"'"'s tools at the pointer; move and release to pick one.",
  "settings": [{"key": "radial.trigger", "label": "Opens with", "type": "choice", "default": "ctrl+middle", "options": [["ctrl+middle", "Ctrl + middle button"], ["middle", "Middle button"]]}]}'
 
-# Installed as the installer would: platform, Sync and ARA, Local build channel; a newer build in the catalog
+# Installed as the installer would: platform, Sync (nightly) and ARA, Local build channel; a newer build in the catalog
 # afterwards.
-printf '{"catalog": 1, "updated": "2026-12-08T06:00:00Z", "app": {"version": "0.1.0", "commit": "%s", "url": "FruityMods-0.1.0-macos-arm64.zip", "sha256": "aaaa", "size": 0}, "mods": []}\n' "$COMMIT" > "$S/dist/catalog.json"
-"$FM" setup --fl "$FL" --with sync,ara --catalog "$S/dist" > /dev/null
-printf '{"catalog": 1, "updated": "2026-12-08T09:30:00Z", "app": {"version": "0.1.0", "commit": "9c41e07", "url": "FruityMods-0.1.0-macos-arm64.zip", "sha256": "bbbb", "size": 0}, "mods": []}\n' > "$S/dist/catalog.json"
+printf '{"catalog": 1, "updated": "2026-12-08T06:00:00Z", "app": {"version": "0.1.0", "commit": "%s", "url": "FruityMods-0.1.0-macos-arm64.zip", "sha256": "aaaa", "size": 0}, "mods": []}\n' "$COMMIT" > "$DIST/catalog.json"
+"$FM" setup --fl "$FL" --with sync,ara --nightly --catalog "$DIST" > /dev/null
+printf '{"catalog": 1, "updated": "2026-12-08T09:30:00Z", "app": {"version": "0.1.0", "commit": "9c41e07", "url": "FruityMods-0.1.0-macos-arm64.zip", "sha256": "bbbb", "size": 0}, "mods": []}\n' > "$DIST/catalog.json"
 
 # Recent projects: FL's own list and the platform's journal, with a few backups.
 P="$H/Music/FL Projects"

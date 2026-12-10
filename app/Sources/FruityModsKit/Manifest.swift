@@ -44,6 +44,8 @@ public struct SettingRow: Codable, Equatable, Identifiable {
 public struct Manifest: Codable, Equatable {
     public var id, name, version: String
     public var description, author, homepage, api, platform, internalABI, library, objcPrefix, commit: String?
+    /// `nightly` for a mod still in development (see `Nightly`); nil for a released one.
+    public var channel: String?
     public var order: Int?
     public var flBuilds, capabilities, depends: [String]?
     public var settings: [SettingRow]?
@@ -54,7 +56,7 @@ public struct Manifest: Codable, Equatable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, name, version, description, author, homepage, api, platform, library, commit, order, capabilities, depends, settings
+        case id, name, version, description, author, homepage, api, platform, library, commit, channel, order, capabilities, depends, settings
         case internalABI = "internal_abi", objcPrefix = "objc_prefix", flBuilds = "fl_builds"
     }
 
@@ -62,6 +64,9 @@ public struct Manifest: Codable, Equatable {
     public static func read(_ url: URL) throws -> Manifest {
         try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: url))
     }
+
+    /// Still in development: `channel` is `nightly`.
+    public var nightly: Bool { channel == "nightly" }
 
     /// The dylib's file name: `library`, else `<id>.dylib`.
     public var libraryName: String { library ?? "\(id).dylib" }

@@ -14,7 +14,7 @@ struct SettingRowView: View {
             Text(row.title ?? row.label).font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary).padding(.top, 4)
         case "bool":
             Toggle(isOn: Binding(get: { model.value(row)?.bool ?? false }, set: { model.set(row.key!, .bool($0)) })) { label }
-                .toggleStyle(.switch).tint(Theme.led)
+                .toggleStyle(.switch).tint(Theme.kiwi)
         case "choice":
             Picker(selection: Binding(get: { model.value(row)?.text ?? "" }, set: { choose($0) })) {
                 ForEach(row.options ?? [], id: \.self) { option in Text(option.count > 1 ? option[1] : option[0]).tag(option[0]) }

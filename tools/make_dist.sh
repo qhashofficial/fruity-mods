@@ -20,7 +20,7 @@ data = open(os.path.join(out, zipname), "rb").read()
 mods = []
 for path in sorted(glob.glob(os.path.join(res, "mods", "*", "mod.json"))):
     m = json.load(open(path))
-    mods.append({k: m[k] for k in ("id", "name", "version", "description") if k in m} | {"source": "bundled"})
+    mods.append({k: m[k] for k in ("id", "name", "version", "description", "channel") if k in m} | {"source": "bundled"})
 catalog = {"catalog": 1, "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "app": {"version": platform["version"], "commit": platform.get("commit", ""), "macos_min": platform.get("macos_min", "13.0"),
                    "abi": platform.get("abi", ""), "fl_builds": platform.get("fl_builds", []), "url": zipname,

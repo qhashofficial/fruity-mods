@@ -21,6 +21,8 @@ Only one FL with mods runs at a time. Your usual FL can run beside it.
 
 - **Installed**: your mods, each with a switch. A switch applies the next time FL starts.
 - **Available**: mods you can install. **Updates**: newer builds, with **Update**.
+- **Nightly** mods are still in development: Available lists them only while **Nightly mods** is on in Settings, with
+  a **Nightly** mark. A nightly mod you installed stays, loads and gets its updates either way.
 - Select a mod to see its version, its state and its settings. **Remove…** takes it out; its settings stay, so
   installing it again brings them back.
 
@@ -51,6 +53,7 @@ The same pages as **Mods > Settings…** in FL; a change here reaches a running 
 | Backups folder | **Show in Finder**. |
 | Update channel | **Stable**: the latest release on GitHub. **Local build**: a folder you built with `make dist`. |
 | Check for updates automatically | Looks for a new release when the app starts. |
+| Nightly mods | Library also lists mods that are still in development. They can change or break with any update. Off by default; turning it off removes nothing. |
 | Log level | **info**, or **debug** to log every event and click. |
 
 ## About

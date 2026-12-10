@@ -23,6 +23,7 @@ struct LibraryView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .tint(Theme.kiwiDeep)
             .labelsHidden()
             .frame(maxWidth: 360)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,9 +65,12 @@ struct LibraryView: View {
         List {
             ForEach(model.available, id: \.id) { m in
                 HStack(alignment: .top, spacing: 14) {
-                    Image(systemName: "puzzlepiece.extension.fill").font(.system(size: 18)).foregroundStyle(Theme.fruit).frame(width: 24)
+                    Image(systemName: "puzzlepiece.extension.fill").font(.system(size: 18)).foregroundStyle(Theme.kiwi).frame(width: 24)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(m.name).font(.system(size: 14, weight: .semibold))
+                        HStack(spacing: 6) {
+                            Text(m.name).font(.system(size: 14, weight: .semibold))
+                            if m.nightly { NightlyTag() }
+                        }
                         Text(m.description ?? "").font(.system(size: 12)).foregroundStyle(Theme.secondary).fixedSize(horizontal: false, vertical: true)
                         Text("Version \(m.version), comes with Fruity Mods").font(.system(size: 11)).foregroundStyle(Theme.secondary)
                     }
@@ -77,14 +81,22 @@ struct LibraryView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .overlay { if model.available.isEmpty { empty("Every mod is installed", "Mods from other people will be listed here later.") } }
+        .overlay {
+            if model.available.isEmpty {
+                if model.nightlyHidden {
+                    empty("Every released mod is installed", "Mods still in development show here when Nightly mods is on in Settings.")
+                } else {
+                    empty("Every mod is installed", "Mods from other people will be listed here later.")
+                }
+            }
+        }
     }
 
     private var updatesList: some View {
         List {
             if model.updates.contains("app"), let app = model.catalog?.app {
                 HStack(alignment: .top, spacing: 14) {
-                    Image(systemName: "arrow.down.circle.fill").font(.system(size: 18)).foregroundStyle(Theme.fruit).frame(width: 24)
+                    Image(systemName: "arrow.down.circle.fill").font(.system(size: 18)).foregroundStyle(Theme.kiwi).frame(width: 24)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Fruity Mods \(app.version), build \(app.commit)").font(.system(size: 14, weight: .semibold))
                         Text("Updates the app, the platform and the mods that come with it, together.")
@@ -110,6 +122,16 @@ struct LibraryView: View {
     }
 }
 
+/// The mark of a mod still in development (`"channel": "nightly"` in its mod.json).
+private struct NightlyTag: View {
+    var body: some View {
+        Text("Nightly").font(.system(size: 10, weight: .semibold)).foregroundStyle(Theme.secondary)
+            .padding(.horizontal, 6).padding(.vertical, 1)
+            .overlay(Capsule().strokeBorder(Theme.secondary.opacity(0.6)))
+            .help("Still in development: it can change or break with any update")
+    }
+}
+
 /// One installed mod: its LED, its state and its switch.
 private struct ModRow: View {
     @EnvironmentObject var model: AppModel
@@ -119,13 +141,16 @@ private struct ModRow: View {
         HStack(spacing: 10) {
             LED(color: Theme.color(status.state), lit: status.state != .off)
             VStack(alignment: .leading, spacing: 2) {
-                Text(status.manifest.name).font(.system(size: 13, weight: .semibold))
+                HStack(spacing: 6) {
+                    Text(status.manifest.name).font(.system(size: 13, weight: .semibold))
+                    if status.manifest.nightly { NightlyTag() }
+                }
                 Text(Theme.words(status.state, reason: status.reason)).font(.system(size: 11))
                     .foregroundStyle(status.state == .off ? Theme.secondary : Theme.color(status.state))
             }
             Spacer()
             Toggle("", isOn: Binding(get: { status.enabled }, set: { model.setEnabled(status.id, $0) }))
-                .toggleStyle(.switch).controlSize(.small).labelsHidden().tint(Theme.led)
+                .toggleStyle(.switch).controlSize(.small).labelsHidden().tint(Theme.kiwi)
                 .help(status.enabled ? "Turn \(status.manifest.name) off" : "Turn \(status.manifest.name) on")
         }
         .padding(.vertical, 5)
@@ -167,6 +192,7 @@ private struct ModDetail: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text(status.manifest.name).font(.system(size: 22, weight: .semibold))
                         Text(version).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                        if status.manifest.nightly { NightlyTag() }
                         Spacer()
                     }
                     if let d = status.manifest.description, !d.isEmpty {
@@ -181,7 +207,7 @@ private struct ModDetail: View {
                 Toggle(isOn: Binding(get: { status.enabled }, set: { model.setEnabled(status.id, $0) })) {
                     Text("Load when FL Studio starts")
                 }
-                .toggleStyle(.switch).tint(Theme.led)
+                .toggleStyle(.switch).tint(Theme.kiwi)
             }
             let rows = (status.manifest.settings ?? []).filter { $0.type != "hidden" }
             if !rows.isEmpty {
@@ -197,7 +223,8 @@ private struct ModDetail: View {
         .confirmationDialog("Remove \(status.manifest.name)?", isPresented: $confirmRemove) {
             Button("Remove", role: .destructive) { model.remove(status.id) }
         } message: {
-            Text("Its settings stay, so installing it again brings them back. A running FL Studio keeps it until it quits.")
+            Text("Its settings stay, so installing it again brings them back. A running FL Studio keeps it until it quits."
+                 + (status.manifest.nightly ? " As a nightly mod, it shows in Available only while Nightly mods is on." : ""))
         }
     }
 

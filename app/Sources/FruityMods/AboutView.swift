@@ -46,7 +46,7 @@ struct AboutView: View {
                     Text("FL Studio log").tag(false)
                     Text("App log").tag(true)
                 }
-                .pickerStyle(.segmented).labelsHidden().frame(width: 220)
+                .pickerStyle(.segmented).tint(Theme.kiwiDeep).labelsHidden().frame(width: 220)
                 TextField("Filter", text: $filter).textFieldStyle(.roundedBorder).frame(maxWidth: 260)
                 Spacer()
                 Button("Reveal log") { reveal(logFile) }

@@ -76,7 +76,7 @@ struct MigrationBanner: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "arrow.right.circle.fill").foregroundStyle(Theme.fruit)
+            Image(systemName: "arrow.right.circle.fill").foregroundStyle(Theme.kiwi)
             VStack(alignment: .leading, spacing: 2) {
                 Text("FL Mods is still installed").font(.system(size: 13, weight: .semibold))
                 Text("Move it over to start FL Studio with mods: your settings come along.").font(.system(size: 12)).foregroundStyle(Theme.secondary)
@@ -86,8 +86,8 @@ struct MigrationBanner: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .background(Theme.fruit.opacity(0.10))
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.fruit.opacity(0.3)).frame(height: 1) }
+        .background(Theme.kiwi.opacity(0.10))
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.kiwi.opacity(0.3)).frame(height: 1) }
     }
 }
 
@@ -212,7 +212,7 @@ private struct Readiness: View {
                 Text(detail).font(.system(size: 12)).foregroundStyle(Theme.secondary)
             }
             Spacer()
-            if let action { Button(action.0, action: action.1).buttonStyle(.link).font(.system(size: 12)) }
+            if let action { Button(action.0, action: action.1).buttonStyle(.plain).foregroundStyle(Theme.kiwi).font(.system(size: 12)) }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -229,11 +229,11 @@ private struct RecentStrip: View {
                 HStack {
                     Text("Recent projects").font(.system(size: 15, weight: .semibold))
                     Spacer()
-                    Button("All projects") { model.screen = .projects }.buttonStyle(.link).font(.system(size: 12))
+                    Button("All projects") { model.screen = .projects }.buttonStyle(.plain).foregroundStyle(Theme.kiwi).font(.system(size: 12))
                 }
                 ForEach(model.recent.prefix(4)) { entry in
                     HStack(spacing: 10) {
-                        Image(systemName: "waveform").foregroundStyle(Theme.fruit).frame(width: 18)
+                        Image(systemName: "waveform").foregroundStyle(Theme.kiwi).frame(width: 18)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(projectName(entry.path)).font(.system(size: 13))
                             Text(folderName(entry.path)).font(.system(size: 11)).foregroundStyle(Theme.secondary).lineLimit(1).truncationMode(.middle)

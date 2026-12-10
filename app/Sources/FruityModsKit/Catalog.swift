@@ -23,12 +23,13 @@ public struct Catalog: Codable, Equatable {
             size = try c.decodeIfPresent(Int.self, forKey: .size) ?? 0
         }
     }
-    /// A mod the release offers; one that isn't bundled names its zip in `url` and `sha256`.
+    /// A mod the release offers; one that isn't bundled names its zip in `url` and `sha256`. `channel` is its
+    /// manifest's (`nightly`: still in development).
     public struct ModEntry: Codable, Equatable, Identifiable {
         public var id, name, version: String
-        public var description, author, api, url, sha256, source: String?
+        public var description, author, api, url, sha256, source, channel: String?
         public var flBuilds, capabilities: [String]?
-        enum CodingKeys: String, CodingKey { case id, name, version, description, author, api, url, sha256, source, capabilities, flBuilds = "fl_builds" }
+        enum CodingKeys: String, CodingKey { case id, name, version, description, author, api, url, sha256, source, channel, capabilities, flBuilds = "fl_builds" }
         /// Shipped inside the app (first-party): installed from the bundle, updated with the app.
         public var bundled: Bool { source == "bundled" }
     }

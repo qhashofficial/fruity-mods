@@ -30,15 +30,19 @@ platform and the mods, an ad-hoc signature. It installs nothing.
 ## Command line
 
 ```
-FruityMods setup [--fl <app>] [--with a,b] [--catalog <folder>]
+FruityMods setup [--fl <app>] [--with a,b] [--nightly] [--catalog <folder>]
 FruityMods list [--json]
-FruityMods install <id> [--from <folder>] | remove <id> | enable <id> | disable <id>
+FruityMods install <id> [--from <folder>] [--nightly] | remove <id> | enable <id> | disable <id>
 FruityMods launch [project]
 FruityMods update [--from <folder>]
 FruityMods uninstall [--purge]
 ```
 
 Exit 0, or 1 with one line on stderr. Without a command the binary opens the window.
+
+A nightly mod (`"channel": "nightly"` in its mod.json, still in development) installs only with `--nightly` or with
+Nightly mods on (`app.nightly` in settings.json); `setup` checks `--with` before it changes anything, and
+`setup --nightly` turns the setting on. An installed nightly mod is never refused, so updates reach it.
 
 ## Environment
 

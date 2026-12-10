@@ -28,8 +28,7 @@ public enum Migration {
                            runScript: (URL, [String]) throws -> Void) throws -> [String] {
         guard needed(home: home, paths: paths) else { return [] }
         if flRunning() { throw MigrationError.flRunning }
-        let fm = FileManager.default, old = paths.oldSupport
-        let mods = ["sync"] + (fm.fileExists(atPath: old.appendingPathComponent("mods/ara").path) ? ["ara"] : [])
+        let fm = FileManager.default, old = paths.oldSupport, mods = Self.mods(paths)
         let missing = mods.filter { !fm.fileExists(atPath: library.bundle.appendingPathComponent("mods/\($0)/mod.json").path) }
         if !missing.isEmpty { throw MigrationError.modsMissing(missing) }
         var steps: [String] = []
@@ -69,6 +68,12 @@ public enum Migration {
         try library.updateInstalled { $0["migrated_from"] = .string("FL Mods") }
         steps.append("FL Mods removed")
         return steps
+    }
+
+    /// The mods the move installs: Sync, and ARA when FL Mods had it. They replace what that install had, so the move
+    /// installs them whatever their channel.
+    public static func mods(_ paths: Paths) -> [String] {
+        ["sync"] + (FileManager.default.fileExists(atPath: paths.oldSupport.appendingPathComponent("mods/ara").path) ? ["ara"] : [])
     }
 
     /// The old settings to write over the new file, as `key` or `name/entry`: every key (or entry of an object) the new

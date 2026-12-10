@@ -10,10 +10,10 @@ enum CLI {
 
     static let usage = """
     usage: FruityMods <command>
-      setup [--fl <app>] [--with a,b] [--catalog <folder>] [--app-sha256 <sha>]
+      setup [--fl <app>] [--with a,b] [--nightly] [--catalog <folder>] [--app-sha256 <sha>]
                                                              install the platform, move FL Mods over, install mods
       list [--json]                                          the platform, FL Studio and the mods
-      install <id> [--from <folder>]                         install a mod from this app or a folder
+      install <id> [--from <folder>] [--nightly]             install a mod from this app or a folder
       remove <id> | enable <id> | disable <id>
       launch [project]                                       start FL Studio with mods (or bring it forward)
       update [--from <folder>]                               update the app, the platform and the mods
@@ -31,7 +31,9 @@ enum CLI {
             case "install":
                 let from = option("--from", &rest).map { URL(fileURLWithPath: $0) }
                 let id = try argument(rest, "install <id>")
-                try System.library(paths).install(id, from: from)
+                let lib = System.library(paths)
+                try lib.checkNightly(id, from: from, nightly: rest.contains("--nightly"))
+                try lib.install(id, from: from)
                 print("\(id) installed")
             case "remove": try System.library(paths).remove(try argument(rest, "remove <id>")); print("removed")
             case "enable", "disable":
@@ -67,10 +69,15 @@ enum CLI {
 
     /// The installer's step: moves FL Mods over, installs or refreshes the platform and the mods from the bundle (and
     /// those --with names), records FL, the update channel and the app's release, copies the standalone uninstaller.
+    /// A nightly mod in --with stops it before anything changes, unless --nightly, which also turns Nightly mods on.
+    /// One `step` line for FL Studio, then for each thing it changed, in that order, as get.sh prints its own.
     static func setup(_ paths: Paths, _ args: inout [String]) throws {
         let flArg = option("--fl", &args), with = option("--with", &args), catalog = option("--catalog", &args)
-        let appSHA = option("--app-sha256", &args)
+        let appSHA = option("--app-sha256", &args), nightly = args.contains("--nightly")
         let lib = System.library(paths)
+        let wanted = (with ?? "").split(separator: ",").map(String.init)
+        let moving = Migration.needed(home: paths.home, paths: paths) ? Migration.mods(paths) : []
+        for id in wanted where !moving.contains(id) { try lib.checkNightly(id, nightly: nightly) }
         var fl: FLApp?
         if let flArg {
             let url = URL(fileURLWithPath: flArg).standardizedFileURL
@@ -79,18 +86,32 @@ enum CLI {
         } else {
             fl = System.chosenFL(paths, found: System.findFL(paths), platform: lib.bundledPlatformInfo)
         }
-        for step in try Migration.run(home: paths.home, paths: paths, library: lib, flRunning: System.flRunning,
-                                      runScript: Migration.shellRunner(home: paths.home)) {
-            print("FL Mods: \(step)")
+        if let fl {
+            let reason = (lib.bundledPlatformInfo ?? lib.platformInfo).flatMap { fl.unsupportedReason($0) }
+            step(reason.map { "\(fl.name) found: \($0)" } ?? "\(fl.name) \(fl.build) found, supported", ok: reason == nil)
+        } else {
+            step("FL Studio not found: choose it in the app's Settings", ok: false)
         }
-        for id in try lib.refreshFromBundle() { print(id == "platform" ? "platform installed" : "\(id) updated") }
+        for done in try Migration.run(home: paths.home, paths: paths, library: lib, flRunning: System.flRunning,
+                                      runScript: Migration.shellRunner(home: paths.home)) {
+            step("FL Mods: \(done)")
+        }
+        let names = Dictionary(lib.bundled().map { ($0.id, $0.name) }) { first, _ in first }
+        let hadPlatform = lib.platformInfo != nil, refreshed = try lib.refreshFromBundle()
+        if refreshed.contains("platform") {
+            step(hadPlatform ? "Platform updated" : "Platform installed")
+        } else if hadPlatform {
+            step("Platform up to date")
+        }
+        for id in refreshed where id != "platform" { step("\(names[id] ?? id) updated") }
         let installed = Set(lib.installed(flBuild: nil).map(\.manifest.id))
-        for id in (with ?? "").split(separator: ",").map(String.init) where !installed.contains(id) {
+        for id in wanted where !installed.contains(id) {
             try lib.install(id)
-            print("\(id) installed")
+            step("\(names[id] ?? id) installed")
         }
         let settings = SettingsStore(file: paths.settingsFile)
         if flArg != nil, let fl { try settings.set("app.fl_app", .string(fl.url.path)) }   // a found FL stays a guess
+        if nightly { try settings.set(Nightly.key, .bool(true)) }
         if let catalog {
             let folder = URL(fileURLWithPath: catalog).standardizedFileURL
             try settings.set("app.channel", .string("local"))
@@ -107,12 +128,13 @@ enum CLI {
             try? FileManager.default.removeItem(at: paths.uninstallScript)
             try FileManager.default.copyItem(at: script, to: paths.uninstallScript)
         }
-        if let fl {
-            let info = lib.platformInfo
-            print("FL Studio \(fl.build) at \(fl.url.path): " + (info.flatMap { fl.unsupportedReason($0) } ?? "supported"))
-        } else {
-            print("no FL Studio found: choose it in Fruity Mods' settings, or run setup --fl <app>")
-        }
+    }
+
+    /// One installer step's line, the way get.sh prints its own: "  ✓ text", or "  ! text" for one that needs a look;
+    /// the mark in color only when stdout is a terminal.
+    static func step(_ text: String, ok: Bool = true) {
+        let mark = ok ? "✓" : "!"
+        print(isatty(STDOUT_FILENO) != 0 ? "  \u{1B}[\(ok ? 32 : 33)m\(mark)\u{1B}[0m \(text)" : "  \(mark) \(text)")
     }
 
     static func list(_ paths: Paths, json: Bool) throws {
@@ -129,7 +151,7 @@ enum CLI {
                 "running": running.map { .number(Double($0.pid)) } ?? .null,
                 "mods": .array(mods.map { m in .object([
                     "id": .string(m.id), "name": .string(m.manifest.name), "version": .string(m.manifest.version),
-                    "commit": .string(m.manifest.commit ?? ""), "enabled": .bool(m.enabled),
+                    "commit": .string(m.manifest.commit ?? ""), "channel": .string(m.manifest.channel ?? ""), "enabled": .bool(m.enabled),
                     "state": .string(m.state.rawValue), "reason": .string(m.reason)]) }),
             ])
             print(String(decoding: try out.data(), as: UTF8.self))
@@ -143,7 +165,9 @@ enum CLI {
             print("FL Studio: not found")
         }
         if let running { print("running with mods: pid \(running.pid)") }
-        for m in mods { print("\(m.id)  \(m.manifest.version)  \(m.state.rawValue)" + (m.reason.isEmpty ? "" : ": \(m.reason)")) }
+        for m in mods {
+            print("\(m.id)  \(m.manifest.version)\(m.manifest.nightly ? " (nightly)" : "")  \(m.state.rawValue)" + (m.reason.isEmpty ? "" : ": \(m.reason)"))
+        }
     }
 
     static func launch(_ paths: Paths, project: String?) throws {

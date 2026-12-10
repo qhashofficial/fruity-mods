@@ -108,6 +108,58 @@ import Testing
     }
 }
 
+/// Nightly mods (still in development): offered and installed only with Nightly mods on or --nightly; one installed
+/// stays installed, loads and keeps its updates whatever the setting.
+@Suite struct NightlyTests {
+    let home = tempDir()
+    var paths: Paths { testPaths(home) }
+    /// The fake bundle with Sync marked nightly.
+    var library: Library {
+        let bundle = fakeBundle(home)
+        write(modJSON("sync", extra: #", "channel": "nightly""#), bundle.appendingPathComponent("mods/sync/mod.json"))
+        return Library(paths: paths, bundle: bundle)
+    }
+
+    @Test func availableListsNightlyOnlyWhenOn() {
+        let bundled = library.bundled()
+        #expect(bundled.map(\.nightly) == [false, false, true])   // ara, radial, sync
+        #expect(Nightly.offered(bundled, installed: [], on: false).map(\.id) == ["ara", "radial"])
+        #expect(Nightly.offered(bundled, installed: [], on: true).map(\.id) == ["ara", "radial", "sync"])
+        #expect(Nightly.offered(bundled, installed: ["ara", "sync"], on: true).map(\.id) == ["radial"])
+        #expect(!Nightly.on([:]) && !Nightly.on([Nightly.key: .string("yes")]) && Nightly.on([Nightly.key: .bool(true)]))
+    }
+
+    @Test func newInstallNeedsTheSettingOrTheFlag() throws {
+        let lib = library
+        #expect(throws: LibraryError.nightly("Sync")) { try lib.checkNightly("sync", nightly: false) }
+        #expect(LibraryError.nightly("Sync").localizedDescription
+                == "Sync is a nightly mod, still in development: add --nightly, or turn on Nightly mods in the app's Settings")
+        try lib.checkNightly("ara", nightly: false)
+        try lib.checkNightly("gone", nightly: false)   // not in the bundle: install says why
+        #expect(throws: LibraryError.invalidID("../x")) { try lib.checkNightly("../x", nightly: true) }
+        try lib.checkNightly("sync", nightly: true)
+        let folder = home.appendingPathComponent("elsewhere/late")
+        write(modJSON("late", extra: #", "channel": "nightly""#), folder.appendingPathComponent("mod.json"))
+        #expect(throws: LibraryError.nightly("Late")) { try lib.checkNightly("late", from: folder, nightly: false) }
+        try SettingsStore(file: paths.settingsFile).set(Nightly.key, .bool(true))
+        try lib.checkNightly("sync", nightly: false)
+        try lib.checkNightly("late", from: folder, nightly: false)
+    }
+
+    @Test func installedStaysWhateverTheSetting() throws {
+        let lib = library
+        try lib.installPlatform()
+        try lib.install("sync")
+        try SettingsStore(file: paths.settingsFile).set(Nightly.key, .bool(false))
+        try lib.checkNightly("sync", nightly: false)
+        let sync = lib.installed(flBuild: "26.2.0.5708").first { $0.manifest.id == "sync" }
+        #expect(sync?.manifest.nightly == true && sync?.enabled == true && sync?.refusal == nil)
+        write("sync dylib 2", lib.bundle.appendingPathComponent("mods/sync/sync.dylib"))
+        #expect(try lib.refreshFromBundle() == ["sync"])
+        #expect(read(paths.mods.appendingPathComponent("sync/sync.dylib")) == "sync dylib 2")
+    }
+}
+
 @Suite struct UninstallTests {
     @Test func keepsSettingsUnlessPurged() throws {
         let home = tempDir()

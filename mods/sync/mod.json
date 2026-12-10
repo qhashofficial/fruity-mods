@@ -3,6 +3,7 @@
   "id": "sync",
   "name": "Sync Workflow",
   "version": "0.1.0",
+  "channel": "nightly",
   "description": "Playlist track N plays on mixer track N: channel groups, track knobs and meters, the chain panel, track moves.",
   "author": "Fruity Mods",
   "api": "0.2",

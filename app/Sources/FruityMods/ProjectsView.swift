@@ -36,7 +36,7 @@ private struct ProjectRow: View {
     var body: some View {
         let backups = Projects.backups(model.paths, project: entry.path)
         HStack(spacing: 12) {
-            Image(systemName: "waveform").font(.system(size: 15)).foregroundStyle(entry.opened != nil ? Theme.fruit : Theme.secondary)
+            Image(systemName: "waveform").font(.system(size: 15)).foregroundStyle(entry.opened != nil ? Theme.kiwi : Theme.secondary)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 2) {
                 Text(projectName(entry.path)).font(.system(size: 13, weight: .semibold))

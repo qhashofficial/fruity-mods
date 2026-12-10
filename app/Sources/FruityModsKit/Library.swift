@@ -14,6 +14,8 @@ public struct InstalledMod: Equatable {
 /// Why a library change was refused, in the user's words.
 public enum LibraryError: Error, LocalizedError, Equatable {
     case notInBundle(String), wrongID(expected: String, found: String), noManifest(String), notInstalled(String), invalidID(String)
+    /// A mod still in development, by name, asked for without --nightly while Nightly mods is off.
+    case nightly(String)
     public var errorDescription: String? {
         switch self {
         case .invalidID(let id): return "\(id.isEmpty ? "an empty name" : id) isn't a mod id (lowercase letters, digits and _, 2 to 24)"
@@ -21,7 +23,23 @@ public enum LibraryError: Error, LocalizedError, Equatable {
         case .wrongID(let expected, let found): return "the folder holds the mod \(found), not \(expected)"
         case .noManifest(let path): return "no readable mod.json or platform.json in \(path)"
         case .notInstalled(let id): return "\(id) isn't installed"
+        case .nightly(let name): return "\(name) is a nightly mod, still in development: add --nightly, or turn on Nightly mods in the app's Settings"
         }
+    }
+}
+
+/// Mods still in development: `"channel": "nightly"` in mod.json. The app offers them for install only while Nightly
+/// mods is on; one already installed stays installed, loads and keeps its updates whatever the setting.
+public enum Nightly {
+    /// Nightly mods in settings.json; off while absent.
+    public static let key = "app.nightly"
+
+    /// Whether Nightly mods is on.
+    public static func on(_ settings: [String: JSONValue]) -> Bool { settings[key]?.bool ?? false }
+
+    /// The mods Library offers to install: `bundled` without the installed ones, and without nightly ones unless `on`.
+    public static func offered(_ bundled: [Manifest], installed: Set<String>, on: Bool) -> [Manifest] {
+        bundled.filter { !installed.contains($0.id) && (on || !$0.nightly) }
     }
 }
 
@@ -107,6 +125,18 @@ public struct Library {
         let target = paths.mods.appendingPathComponent(id)
         try place(source, at: target, component: id, oldVersion: (try? Manifest.read(target.appendingPathComponent("mod.json")))?.version)
         try record(id, version: manifest.version, commit: manifest.commit ?? "", folder: target, source: folder == nil ? "bundled" : folder!.path)
+    }
+
+    /// Refuses a new install of a nightly mod unless `nightly` (the command line's --nightly) or Nightly mods is on.
+    /// An installed mod passes, so it keeps its updates. The manifest read is the one in `folder`, else the bundle's;
+    /// without one it passes and `install` says why.
+    public func checkNightly(_ id: String, from folder: URL? = nil, nightly: Bool) throws {
+        try Self.checkID(id)
+        guard !nightly, !Nightly.on(SettingsStore(file: paths.settingsFile).all()),
+              !FileManager.default.fileExists(atPath: paths.mods.appendingPathComponent(id).path),
+              let manifest = try? Manifest.read((folder ?? bundle.appendingPathComponent("mods/\(id)")).appendingPathComponent("mod.json")),
+              manifest.nightly else { return }
+        throw LibraryError.nightly(manifest.name)
     }
 
     /// Removes an installed mod and its record. Its settings and its data folder stay.

@@ -24,6 +24,7 @@ A JSON object in the mod's folder. The folder's name is the mod's id.
 | `version` | yes | the mod's version, shown to the user |
 | `api` | yes | the Fruity Mods API it was built for, `"<major>.<minor>"` (README, ABI) |
 | `description`, `author`, `homepage` | no | shown in the app |
+| `channel` | no | `"nightly"`: still in development. Library > Available lists it only while Nightly mods is on, and `FruityMods install` needs `--nightly`; installed by any route, it is marked Nightly and loads and updates like any other mod. Without the field the mod is released. The release's `catalog.json` carries it. |
 | `platform` | no | the oldest platform version it runs on, `"0.1.0"` |
 | `internal_abi` | no | first-party mods only, stamped by the monorepo's build; must equal the platform's |
 | `fl_builds` | no; required with `raw` | the FL builds it runs on; another build refuses it |

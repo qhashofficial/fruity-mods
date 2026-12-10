@@ -158,8 +158,10 @@ final class AppModel: ObservableObject {
         mods.first { $0.id == id }?.manifest.name ?? bundled.first { $0.id == id }?.name ?? id
     }
 
-    /// Bundled mods not installed yet.
-    var available: [Manifest] { bundled.filter { b in !mods.contains { $0.id == b.id } } }
+    /// Bundled mods not installed yet; nightly ones only while Nightly mods is on.
+    var available: [Manifest] { Nightly.offered(bundled, installed: Set(mods.map(\.id)), on: Nightly.on(settings)) }
+    /// Available leaves out a nightly mod because Nightly mods is off.
+    var nightlyHidden: Bool { Nightly.offered(bundled, installed: Set(mods.map(\.id)), on: true).count > available.count }
 
     // MARK: settings
 

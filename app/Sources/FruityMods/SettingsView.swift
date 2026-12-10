@@ -19,6 +19,7 @@ struct SettingsView: View {
                         Label(m.manifest.name, systemImage: "puzzlepiece.extension").tag(m.id)
                     }
                 }
+                .listItemTint(Theme.kiwi)
                 .scrollContentBackground(.hidden)
                 .frame(width: 210)
                 Divider().overlay(Theme.line)
@@ -53,6 +54,8 @@ private struct PlatformPage: View {
         SettingRow(key: "app.channel", label: "Update channel", type: "choice", default: .string("stable"),
                    options: [["stable", "Stable releases"], ["local", "Local build"]]),
         SettingRow(key: "app.auto_check", label: "Check for updates automatically", type: "bool", default: .bool(true)),
+        SettingRow(key: Nightly.key, label: "Nightly mods", type: "bool", default: .bool(false),
+                   help: "Library also lists mods that are still in development. They can change or break with any update."),
     ]
 
     /// The installed platform's row for `key`, else the fallback's.
@@ -113,6 +116,7 @@ private struct PlatformPage: View {
                     }
                 }
                 SettingRowView(row: Self.app[1])
+                SettingRowView(row: Self.app[2])
             }
             Section("Logging") { SettingRowView(row: row("log_level")) }
             let known = Set(Self.fallback.compactMap(\.key))

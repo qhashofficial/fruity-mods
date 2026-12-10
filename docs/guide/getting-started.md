@@ -13,32 +13,30 @@ In Terminal:
 curl -fsSL https://fruitymods.com/install | bash
 ```
 
-Add `-s -- --with sync,ara,radial,splice` after `bash` to install mods in the same go; otherwise add them later from
-the app's Library.
+Then add mods from the app's Library.
 
-The installer:
+The installer says what it does, one step per line:
 
-1. checks for Apple Silicon and macOS 13;
-2. downloads the release zip and stops if its checksum doesn't match;
-3. moves **Fruity Mods.app** to `/Applications` (`~/Applications` when `/Applications` isn't writable);
-4. finds FL Studio, checks its build, installs the platform and the mods named after `--with`;
-5. opens the app.
+```
+Fruity Mods installer
+  ✓ Mac checked: Apple silicon, macOS 15.2
+  ✓ Fruity Mods 0.1.0 downloaded, checksum ok
+  ✓ FL Studio 2026 26.2.0.5708 found, supported
+  ✓ Platform installed
+  ✓ App installed in /Applications/Fruity Mods.app
+Done. Fruity Mods is opening: add mods from its Library.
+```
 
-| Option | Does |
-|---|---|
-| `--with sync,ara,radial` | installs these mods (leave one out to skip it; you can add it later in the app's Library) |
-| `--fl "/Applications/FL Studio 2026.app"` | uses this FL Studio instead of the one it finds |
-| `--from <folder or zip>` | installs from a local release instead of downloading (`make install` uses this) |
-| `--no-open` | doesn't open the app at the end |
-
-Run the same line again to update. Your settings stay.
+A step that fails stops it with one ✗ line that says why; a Fruity Mods you already had stays as it was. The app goes
+to `~/Applications` when `/Applications` isn't writable. Run the same line again to update. Your settings stay.
 
 ## First start
 
 1. Open **Fruity Mods** from Applications.
-2. The Launch screen shows three green lights: FL Studio found and supported, the platform installed, the mods that
+2. In **Library > Available**, install the mods you want.
+3. The Launch screen shows three green lights: FL Studio found and supported, the platform installed, the mods that
    will load.
-3. Click **Launch FL Studio with mods**.
+4. Click **Launch FL Studio with mods**.
 
 A second FL Studio opens. You can tell it apart by the **MODS** badge on its Dock icon and the **Mods** menu in its
 menu bar.
@@ -57,7 +55,7 @@ FL starts.
 
 ## Next
 
-- [Sync Workflow](sync-workflow.md): tracks and mixer tracks in step, channel groups, knobs, the chain panel.
+- [Sync Workflow](sync-workflow.md) (nightly): tracks and mixer tracks in step, channel groups, knobs, the chain panel.
 - [ARA2 Support](ara.md): Melodyne on Playlist clips.
 - [Radial Tools](radial-tools.md): FL's tools on a ring.
 - [Splice Browser](splice.md): Splice Sounds in a tab of FL's Browser.

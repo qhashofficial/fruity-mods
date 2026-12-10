@@ -11,22 +11,25 @@ import Testing
               "url": "FruityMods-0.1.0-macos-arm64.zip", "sha256": "aaaa", "size": 0},
       "mods": [{"id": "ara", "name": "ARA", "version": "0.1.0", "description": "…", "source": "bundled"},
                {"id": "example", "name": "Example", "version": "1.0.0", "description": "…", "author": "Someone", "api": "1.0",
-                "fl_builds": ["26.2.0.5708"], "capabilities": ["raw"], "url": "https://example.org/example-1.0.0.zip", "sha256": "eeee"}] }
+                "fl_builds": ["26.2.0.5708"], "capabilities": ["raw"], "channel": "nightly",
+                "url": "https://example.org/example-1.0.0.zip", "sha256": "eeee"}] }
     """
 
     var catalog: Catalog { try! JSONDecoder().decode(Catalog.self, from: Data(Self.example.utf8)) }
 
-    @Test func specExampleDecodes() {
+    @Test func specExampleDecodes() throws {
         #expect(catalog.app.flBuilds == [FLBuild(build: "26.2.0.5708", engineSHA256: "abc")])
         #expect(catalog.mods.map(\.id) == ["ara", "example"])
         #expect(catalog.mods[0].bundled && !catalog.mods[1].bundled)
         #expect(catalog.mods[1].capabilities == ["raw"])
+        #expect(catalog.mods.map(\.channel) == [nil, "nightly"])
+        #expect(try JSONDecoder().decode(Catalog.self, from: JSONEncoder().encode(catalog)) == catalog)   // the cache keeps it
     }
 
     @Test func availableByHash() {
         #expect(Updates.available(catalog: catalog, installedAppSHA: "bbbb", installed: [:]) == ["app"])
         #expect(Updates.available(catalog: catalog, installedAppSHA: "aaaa", installed: ["ara": "zzz", "example": "eeee"]) == [])
-        #expect(Updates.available(catalog: catalog, installedAppSHA: "aaaa", installed: ["example": "ffff"]) == ["example"])
+        #expect(Updates.available(catalog: catalog, installedAppSHA: "aaaa", installed: ["example": "ffff"]) == ["example"])  // nightly too
     }
 
     @Test func oneByteChangedFailsItsHash() throws {

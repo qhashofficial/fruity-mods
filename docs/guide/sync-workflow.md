@@ -4,6 +4,9 @@ Sync Workflow keeps FL's Playlist and mixer in step: each Playlist track plays t
 order (track N on mixer track N until you add an unsync track). On top of that it adds channel groups, knobs and meters
 on the track headers, the chain panel and track moves by drag.
 
+Sync Workflow is a **nightly** mod: still in development, so it can change or break with any update. To install it,
+turn on **Nightly mods** in the app's Settings (under Updates), then install it from **Library > Available**.
+
 ![Sync Workflow in the Playlist](../images/hero.png)
 
 ## Sync mode

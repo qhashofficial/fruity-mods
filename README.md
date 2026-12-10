@@ -18,12 +18,8 @@ In Terminal:
 curl -fsSL https://fruitymods.com/install | bash
 ```
 
-The script checks your Mac, verifies the download's checksum, puts **Fruity Mods** in Applications, finds FL Studio and
-opens the app; install mods from its Library. To install mods in the same go, name them:
-
-```
-curl -fsSL https://fruitymods.com/install | bash -s -- --with sync,ara,radial,splice
-```
+The script checks your Mac, verifies the download's checksum, finds FL Studio, installs the platform, puts
+**Fruity Mods** in Applications and opens it, one line per step. Then add mods from the app's Library.
 
 Run the same line again to update.
 
@@ -36,7 +32,9 @@ Requirements:
 
 ## Mods
 
-### Sync Workflow
+### Sync Workflow (nightly)
+
+Still in development: the app's Library lists it once you turn on **Nightly mods** in Settings.
 
 ![Channel group in FL's mixer](docs/images/mixer-channel-group.png)
 

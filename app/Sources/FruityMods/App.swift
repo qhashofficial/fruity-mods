@@ -13,7 +13,7 @@ struct FruityModsApp: App {
             RootView()
                 .environmentObject(model)
                 .preferredColorScheme(.dark)
-                .tint(Theme.fruit)
+                .tint(Theme.kiwi)
                 .frame(minWidth: 860, minHeight: 560)
         }
         .defaultSize(width: 1040, height: 680)
@@ -51,15 +51,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }
 
-/// FL Studio's world: its slate panels, the fruit's orange for the one action that matters, mixer-LED green for what
-/// works, a signal red for what doesn't, a cool blue for "after a restart".
+/// The kiwi icon's world: its near-black tile for the panels, the flesh's green for what you act on (the Launch pad,
+/// switches, links), a mixer-LED green for what is on and works, a signal red for what doesn't, a cool blue for
+/// "after a restart".
 enum Theme {
-    static let base = Color(hex: 0x1D2126)
-    static let raised = Color(hex: 0x262B31)
-    static let line = Color(hex: 0x353B43)
+    static let base = Color(hex: 0x16181C)
+    static let raised = Color(hex: 0x22252B)
+    static let line = Color(hex: 0x33373F)
     static let text = Color(hex: 0xE4E7EB)
     static let secondary = Color(hex: 0x8E98A3)
-    static let fruit = Color(hex: 0xFF9A1F)
+    static let kiwi = Color(hex: 0x7FCB2A)
+    /// The green under a white label (a selected segment): `kiwi` is too light for white text to read on it.
+    static let kiwiDeep = Color(hex: 0x3E7C10)
     static let led = Color(hex: 0x8FD14F)
     static let signal = Color(hex: 0xFF6B5E)
     static let pending = Color(hex: 0x6CB4FF)
@@ -131,7 +134,7 @@ extension ScreenHeader where Trailing == EmptyView {
     init(title: String, subtitle: String) { self.init(title: title, subtitle: subtitle) { EmptyView() } }
 }
 
-/// The big orange pad: FL's play button, the one bold thing in the app.
+/// The big green pad: the app's play button, the one bold thing in it.
 struct LaunchPadStyle: ButtonStyle {
     /// The sidebar's smaller pad.
     var compact = false
@@ -144,13 +147,13 @@ struct LaunchPadStyle: ButtonStyle {
             .frame(maxWidth: compact ? .infinity : nil, minHeight: compact ? 34 : 54)
             .background(
                 RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous)
-                    .fill(enabled ? Theme.fruit.opacity(configuration.isPressed ? 0.8 : 1) : Theme.raised)
+                    .fill(enabled ? Theme.kiwi.opacity(configuration.isPressed ? 0.8 : 1) : Theme.raised)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: compact ? 8 : 11, style: .continuous)
                     .strokeBorder(enabled ? Color.white.opacity(0.25) : Theme.line, lineWidth: 1)
             )
-            .shadow(color: enabled ? Theme.fruit.opacity(0.35) : .clear, radius: compact ? 6 : 14, y: 2)
+            .shadow(color: enabled ? Theme.kiwi.opacity(0.35) : .clear, radius: compact ? 6 : 14, y: 2)
             .contentShape(Rectangle())
     }
 }
